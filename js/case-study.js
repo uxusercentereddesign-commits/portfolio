@@ -108,8 +108,9 @@
   const boxImg = box.querySelector("img");
   let lastFocus = null;
 
-  // high-res copies live in images/marketing-dashboard/full/ with the same file name
-  const fullSrc = (img) => img.getAttribute("src").replace("images/marketing-dashboard/", "images/marketing-dashboard/full/");
+  // high-res copies live in a full/ folder next to each image, with the same file name
+  // (e.g. images/map-view/edge-cases.webp -> images/map-view/full/edge-cases.webp)
+  const fullSrc = (img) => img.getAttribute("src").replace(/\/([^/]+)$/, "/full/$1");
 
   function openViewer(img) {
     lastFocus = document.activeElement;
