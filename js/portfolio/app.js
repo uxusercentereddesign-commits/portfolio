@@ -32,6 +32,14 @@ class Component extends GardenLife {
   // Either way behind the same soft fade as the garden switch (already covered, as the page is only just
   // opening; then it fades away).
   async openFromLink() {
+    // phones skip the garden and go straight to the portfolio (index.html marks them data-layout="mobile")
+    if (document.documentElement.dataset.layout === 'mobile') {
+      this.showPortfolio(true);
+      delete document.documentElement.dataset.arriving;
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.closest('.portfolio')) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+      return;
+    }
     const fade = document.querySelector('.page-fade'), text = fade.querySelector('.page-fade__text');
     const toGarden = location.hash === '#garden';
     const target = !toGarden && location.hash && document.getElementById(location.hash.slice(1));

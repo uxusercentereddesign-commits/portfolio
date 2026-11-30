@@ -1150,6 +1150,9 @@ h1, h2, h3 { text-wrap: balance; }
 /* a little further from the edge when the page has wide margins; hidden on narrow screens */
 @media (min-width: 1460px) { .side-nav { right: 28px; } }
 @media (max-width: 760px) { .side-nav { display: none; } }
+/* phones open straight on the portfolio: no garden, and no "back to the garden" link */
+html[data-layout="mobile"] .garden,
+html[data-layout="mobile"] .portfolio-nav__back { display: none !important; }
 .side-nav__stem { position: absolute; top: 14px; right: 5px; bottom: 14px; width: 1.5px; border-radius: 2px; background: rgba(94, 107, 58, .22); }
 /* grows down to the dot of the section you're in (portfolio.js sets data-current on the nav); dots sit at 0, ¼, ½, ¾ and the end */
 .side-nav__fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 2px; background: var(--color-leaf); transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.3, 1.2, .5, 1); }

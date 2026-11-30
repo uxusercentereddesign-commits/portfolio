@@ -12,6 +12,9 @@
   <!-- Back from a case study (index.html#garden or #work): cover the page from the very first frame,
        before anything is drawn; app.js (openFromLink) then fades the cover away -->
   <script>if (/^#[a-z-]+$/.test(location.hash)) document.documentElement.dataset.arriving = 'true';</script>
+  <!-- Phones (760px and narrower) skip the garden playground and open straight on the full portfolio;
+       marking it here, before anything is drawn, keeps the garden from flashing up first (app.js shows the portfolio) -->
+  <script>if (window.matchMedia && matchMedia('(max-width: 760px)').matches) document.documentElement.dataset.layout = 'mobile';</script>
 </head>
 <body>
 <div class="page">
