@@ -143,6 +143,8 @@ class Portfolio {
       fit(); follow();
       track.addEventListener('scroll', follow, { passive: true });
       window.addEventListener('resize', () => { fit(); follow(); });
+      // the portfolio is still hidden when this first runs, so measure again once it shows (and when pictures load)
+      new ResizeObserver(() => { fit(); follow(); }).observe(track);
       return;
     }
     let dist = 0, stickTop = 0;   // how far the strip slides; where on screen the pin sticks
