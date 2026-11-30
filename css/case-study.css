@@ -315,10 +315,12 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 }
 
 /* hero frame with screens instead of a video (Map View): the website, with the phone overlapping its right edge */
-.hero-frame__stage { position: relative; padding-right: 11%; }   /* room for the part of the phone that sticks out */
-.hero-frame__device { display: block; height: auto; filter: drop-shadow(0 12px 28px rgba(60, 50, 30, 0.22)); }
-.hero-frame__device--desktop { width: 100%; }
-.hero-frame .hero-frame__device--phone { position: absolute; right: 0; bottom: 0; width: 20%; }   /* beats .media img { width: 100% } */
+/* the stage has the same shape as the project-card cover (2240 x 1220 inside its 80px gap), so the gap
+   inside the frame is even on all four sides: website at the top left, phone at the bottom right */
+.hero-frame__stage { position: relative; aspect-ratio: 2240 / 1220; }
+.hero-frame__device { position: absolute; display: block; height: auto; filter: drop-shadow(0 12px 28px rgba(60, 50, 30, 0.22)); }
+.hero-frame .hero-frame__device--desktop { top: 0; left: 0; width: 89%; }   /* .hero-frame beats .media img { width: 100% } */
+.hero-frame .hero-frame__device--phone { right: 0; bottom: 0; width: 20%; }
 
 /* stand-in for an image that hasn't been added yet (shows what goes there) */
 .media-placeholder {
