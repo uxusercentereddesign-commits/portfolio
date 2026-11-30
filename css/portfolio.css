@@ -1448,3 +1448,25 @@ html[data-arriving="true"] .page-fade__text { opacity: 1; transition: none; }
   .hero__actions { margin-top: 24px; }                 /* bio -> Resume button */
   .project-list { gap: 48px; }                         /* project card -> project card */
 }
+
+/* Web (wider than phones): the same rhythm, scaled up. Section headings 46px (the name stays 62px as the page title),
+   32px from each heading to its content, 24px between text pieces and 64px between blocks inside a section,
+   120px between sections (60px at the bottom of one + 60px at the top of the next). */
+@media (min-width: 761px) {
+  .section-title--projects,
+  .section-title--challenges,
+  .section-title--after-hours,
+  .section-title--thanks { font-size: 46px; }
+  .hero { padding-bottom: 60px; }
+  .work,
+  .challenges,
+  .after-hours { padding-top: 60px; padding-bottom: 60px; }
+  .thanks { padding-top: 60px; }
+  .section-head { padding-bottom: 32px; }
+  .project-list { margin-top: 0; gap: 64px; }
+  .section-head--challenges { padding-bottom: 10px; }  /* + the row's own 22px top padding = 32px to the first row's text */
+  .after-hours__head { margin-bottom: 10px; }          /* + the pin's 22px gap = 32px to the pictures */
+  .thanks__line { margin-top: 32px; }
+  .hero__title { margin-bottom: 24px; }
+  .hero__actions { margin-top: 24px; }
+}
