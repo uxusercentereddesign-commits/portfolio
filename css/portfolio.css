@@ -1087,9 +1087,14 @@ h1, h2, h3 { text-wrap: balance; }
   display: inline-block;
   white-space: nowrap;
   transform-origin: right center;
-  transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), font-size .35s ease-out;
+  transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), font-size .35s ease-out, opacity .2s;
 }
 .side-nav__link[data-state="active"] .side-nav__label { font-weight: 600; transform: scale(1.32); }
+/* over the After Hours pictures the labels would be unreadable, so only the dots and line show;
+   hovering or tabbing into the nav brings the labels back (portfolio.js sets data-over-media) */
+.side-nav[data-over-media="true"] .side-nav__label { opacity: 0; }
+.side-nav[data-over-media="true"]:hover .side-nav__label,
+.side-nav[data-over-media="true"]:focus-within .side-nav__label { opacity: 1; }
 @media (hover: hover) { .side-nav__link:hover .side-nav__label { transform: translateX(-4px); } }
 @media (hover: hover) { .side-nav__link[data-state="active"]:hover .side-nav__label { transform: scale(1.32) translateX(-4px); } }
 .side-nav__mark { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; }

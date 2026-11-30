@@ -70,6 +70,20 @@ class Portfolio {
     }));
     window.addEventListener('scroll', () => { if (held >= 0) release(); }, { passive: true });
     mark();
+
+    // hide the labels while any After Hours picture is under the nav (the pictures slide sideways as you scroll)
+    const pics = [...document.querySelectorAll('.hscroll__item')];
+    let raf = 0;
+    const checkOverlap = () => {
+      raf = 0;
+      const n = nav.getBoundingClientRect();
+      const over = pics.some(p => { const r = p.getBoundingClientRect(); return r.right > n.left && r.left < n.right && r.bottom > n.top && r.top < n.bottom; });
+      if (over) nav.dataset.overMedia = 'true'; else delete nav.dataset.overMedia;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(checkOverlap); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    checkOverlap();
   }
 
   // After Hours carousel: runs full screen width; while you scroll down past it, it stays pinned
