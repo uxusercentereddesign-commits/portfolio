@@ -519,7 +519,8 @@ figcaption,
 .steps .card:first-child { flex: 2; }
 .steps .card:last-child { flex: 3; }
 .steps .card strong { font-size: 14px; line-height: 20px; }
-.steps.steps--even .card { flex: 1; }   /* any number of equal cards (e.g. Map View use cases) */
+.steps.steps--even { gap: 24px; }
+.steps.steps--even .card { flex: 1; padding: 0; background: none; }   /* equal columns, no fill (e.g. Map View use cases) */
 
 /* ---------- Table ---------- */
 .table-scroll {
@@ -677,6 +678,10 @@ figcaption,
   line-height: 1;
   color: var(--ink-strong);
 }
+/* each note takes an equal share of the width, so it sits centred under its own screen (e.g. two phones side by side) */
+.notes--spread { flex-wrap: nowrap; }
+.notes--spread li { flex: 1; width: auto; }
+
 
 /* ---------- Before / After slider ---------- */
 .compare {
