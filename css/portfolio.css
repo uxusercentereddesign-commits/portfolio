@@ -796,21 +796,32 @@ h1, h2, h3 { text-wrap: balance; }
   gap: 48px 64px;
 }
 .hero__photo { flex: 0 1 350px; min-width: 260px; margin: 0 auto; animation: fadeUp .9s .3s both; }
-.hero__frame {
+/* two photo cards stacked: the back one is tilted and peeks out on the right */
+.hero__stack {
   position: relative;
   width: 100%;
   aspect-ratio: 498 / 536;
+}
+.hero__frame {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border: 1.5px dashed var(--color-border-dashed);
   border-radius: 22px;
-  box-shadow: 0 30px 50px -34px rgba(46, 36, 24, .45);
+  background: var(--color-placeholder);
+  transform-origin: 50% 50%;
+  transition: transform .55s cubic-bezier(.3, 1.2, .5, 1), box-shadow .55s, z-index 0s .18s;   /* z-index swaps part-way, so the cards pass each other */
 }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }   /* soft cross-fade between the two photos */
-.hero__img[data-photo="1"] { object-position: 50% 35%; opacity: 1; }
-/* hovering the photo swaps to the second one */
+.hero__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero__frame[data-photo="1"] .hero__img { object-position: 50% 35%; }
+
+/* resting: photo 1 in front, photo 2 behind */
+.hero__frame[data-photo="1"] { z-index: 2; box-shadow: 0 30px 50px -34px rgba(46, 36, 24, .45); }
+.hero__frame[data-photo="2"] { z-index: 1; transform: translateX(10%) rotate(4deg) scale(.88); }
+/* hovering the stack swaps them */
 @media (hover: hover) {
-  .hero__frame:hover .hero__img[data-photo="1"] { opacity: 0; }
-  .hero__frame:hover .hero__img[data-photo="2"] { opacity: 1; }
+  .hero__stack:hover .hero__frame[data-photo="1"] { z-index: 1; transform: translateX(10%) rotate(4deg) scale(.88); box-shadow: none; }
+  .hero__stack:hover .hero__frame[data-photo="2"] { z-index: 2; transform: none; box-shadow: 0 30px 50px -34px rgba(46, 36, 24, .45); }
 }
 .hero__content { flex: 1 1 380px; min-width: 0; }
 .hero__title {

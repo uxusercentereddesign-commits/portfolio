@@ -287,10 +287,11 @@
       <!-- Hero -->
       <header class="hero" id="intro" data-screen-label="Hero">
         <div class="hero__photo">
-          <div class="hero__frame">
-            <!-- Two photos: hovering the photo swaps to the second one (style.css) -->
-            <img class="hero__img" data-photo="1" src="images/portfolio/a_me_02_png.webp" alt="Shreya Sinha" draggable="false">
-            <img class="hero__img" data-photo="2" src="images/portfolio/a_img1_png.webp" alt="" draggable="false">
+          <!-- Two stacked photos: the second peeks out tilted behind the first; hovering the stack
+               brings the back one to the front (style.css) -->
+          <div class="hero__stack">
+            <div class="hero__frame" data-photo="2"><img class="hero__img" src="images/portfolio/a_img1_png.webp" alt="" draggable="false"></div>
+            <div class="hero__frame" data-photo="1"><img class="hero__img" src="images/portfolio/a_me_02_png.webp" alt="Shreya Sinha" draggable="false"></div>
           </div>
         </div>
         <div class="hero__content">
