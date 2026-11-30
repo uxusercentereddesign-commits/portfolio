@@ -45,6 +45,7 @@
   --color-border-dashed: var(--primitive-tan-500);
   --color-rule: var(--primitive-tan-300);
   --color-row-hover: rgba(156, 82, 48, .06);   /* rust at 6%: hovered list rows */
+  --color-label-backdrop: rgba(239, 230, 212, .9);   /* cream-200 at 90%: keeps nav labels readable over pictures */
   --color-overlay: rgba(46, 36, 24, .45);   /* brown-900 at 45%: dims the garden behind the hover preview */
 
   /* Type */
@@ -926,16 +927,18 @@ h1, h2, h3 { text-wrap: balance; }
   text-wrap: pretty;
 }
 .project-card__desc-text { font-size: 12.5px; }
+/* looks and hovers like the panel's Resume / LinkedIn / Email links (.text-link); the whole card is the link,
+   so hovering anywhere on the card triggers it */
 .project-card__cta {
   display: inline-flex;
   gap: 6px;
   margin-top: 6px;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--color-accent);
   color: var(--color-accent);
   font-family: var(--font-sans);
   font-size: 12.5px;
 }
+@media (hover: hover) { .project-card:hover .project-card__cta { color: var(--color-accent-strong); text-decoration-color: currentColor; } }
+.project-card:focus-visible .project-card__cta { color: var(--color-accent-strong); text-decoration-color: currentColor; }
 
 /* Design challenges */
 .challenges { padding: 56px 28px 48px; }
@@ -1095,6 +1098,14 @@ h1, h2, h3 { text-wrap: balance; }
 .side-nav[data-over-media="true"] .side-nav__label { opacity: 0; }
 .side-nav[data-over-media="true"]:hover .side-nav__label,
 .side-nav[data-over-media="true"]:focus-within .side-nav__label { opacity: 1; }
+/* …and while they're shown over a picture, each one sits on a soft cream pill so it can be read */
+.side-nav[data-over-media="true"] .side-nav__label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-label-backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
 @media (hover: hover) { .side-nav__link:hover .side-nav__label { transform: translateX(-4px); } }
 @media (hover: hover) { .side-nav__link[data-state="active"]:hover .side-nav__label { transform: scale(1.32) translateX(-4px); } }
 .side-nav__mark { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; }
