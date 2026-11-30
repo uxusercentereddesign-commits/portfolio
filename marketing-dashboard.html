@@ -49,10 +49,21 @@
           <div><dt>Duration</dt><dd>3 Months</dd></div>
         </dl>
       </div>
-      <figure class="media media--wide">
-        <!-- TODO: replace this placeholder with the final dashboard image, e.g.
-             <img src="images/marketing-dashboard/hero.webp" width="860" height="489" alt="The final Marketing Dashboard in Kylas CRM" /> -->
-        <div class="placeholder" role="img" aria-label="Final Marketing Dashboard image coming soon"></div>
+      <figure class="media media--wide media--hero">
+        <div class="hero-frame">
+          <img class="hero-frame__bg" src="images/marketing-dashboard/hero-bg.webp" width="2400" height="1366" alt="" />
+          <div class="hero-frame__screen">
+            <video class="hero-frame__video" src="images/marketing-dashboard/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The final Marketing Dashboard in Kylas CRM"></video>
+            <div class="video-controls" data-video-controls data-state="playing">
+              <button class="video-controls__play" type="button" aria-label="Pause video">
+                <svg class="video-controls__icon video-controls__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+                <svg class="video-controls__icon video-controls__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4z"/></svg>
+              </button>
+              <input class="video-controls__timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Video timeline" />
+              <span class="video-controls__time">0:00 / 0:00</span>
+            </div>
+          </div>
+        </div>
         <figcaption>The final Marketing Dashboard</figcaption>
       </figure>
     </section>

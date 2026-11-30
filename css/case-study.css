@@ -36,6 +36,11 @@
   --section-gap: 120px;
   --radius: 6px;
   --radius-card: 8px;
+
+  /* video controls */
+  --video-controls-bg: rgba(46, 36, 24, 0.72);    /* --ink at 72% */
+  --video-controls-ink: var(--surface);
+  --video-controls-track: rgba(255, 253, 248, 0.3);
 }
 
 /* ---------- Base ---------- */
@@ -275,7 +280,122 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .meta dt { font-size: 11px; line-height: 20px; }
 .meta dd { font-size: 12px; line-height: 20px; color: var(--ink-strong); }
 
-.placeholder { aspect-ratio: 860 / 489; background: var(--placeholder); border-radius: var(--radius); }
+/* hero frame: illustrated background, video on top with an even 40px gap all round.
+   The frame's height comes from the video + padding, so the video is never cropped. */
+.hero-frame {
+  position: relative;
+  padding: 40px;
+  overflow: hidden;   /* clips the background and anything inside to the rounded corners */
+  border-radius: 12px;
+}
+.hero-frame__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-frame__screen {
+  position: relative;   /* sits above the background image */
+  display: flex;
+}
+.hero-frame__video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(60, 50, 30, 0.18);
+}
+
+/* video controls: play/pause + timeline, overlaid on the bottom of the video */
+.video-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--video-controls-bg);
+  color: var(--video-controls-ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s;
+}
+/* on mouse devices the bar hides while playing and comes back on hover, focus or pause */
+@media (hover: hover) {
+  .video-controls[data-state="playing"] { opacity: 0; }
+  .hero-frame__screen:hover .video-controls,
+  .video-controls:focus-within { opacity: 1; }
+}
+
+.video-controls__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+@media (hover: hover) { .video-controls__play:hover { background: var(--video-controls-track); } }
+.video-controls__play:focus-visible { outline: 2px solid var(--video-controls-ink); outline-offset: 1px; }
+
+.video-controls__icon { width: 16px; height: 16px; fill: currentColor; }
+.video-controls[data-state="playing"] .video-controls__icon--play,
+.video-controls[data-state="paused"] .video-controls__icon--pause { display: none; }
+
+.video-controls__timeline {
+  --progress: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.video-controls__timeline::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--video-controls-ink) var(--progress), var(--video-controls-track) var(--progress));
+}
+.video-controls__timeline::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--video-controls-ink) var(--progress), var(--video-controls-track) var(--progress));
+}
+.video-controls__timeline::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--video-controls-ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.video-controls__timeline::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--video-controls-ink);
+}
+.video-controls__timeline:focus-visible { outline: 2px solid var(--video-controls-ink); outline-offset: 4px; border-radius: 2px; }
+
+.video-controls__time {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
 
 /* ---------- Figures ---------- */
 .media {
@@ -288,6 +408,7 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .text .media { width: 100%; }
 .media--wide { width: min(var(--wide-w), 100% - var(--gutter) * 2); }
 .media--narrow { width: min(580px, 100% - var(--gutter) * 2); }
+.media--hero { width: min(1200px, 100% - var(--gutter) * 2); }
 .media img { width: 100%; }
 
 figcaption,
