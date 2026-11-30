@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Map View on Lead Page — Shreya Sinha</title>
+  <meta name="description" content="Case study: a Map View under Lead and Contact in Kylas CRM, so field agents can see leads on a map, prioritise by proximity and act." />
+
+  <!-- the same self-hosted fonts and styles as the Marketing Dashboard case study -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/case-study.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="topbar__back" href="index.html#work"><span aria-hidden="true">↰</span><span>back to portfolio</span></a>
+    <nav class="topbar__links" aria-label="Social">
+      <a href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+      <a href="mailto:sinhashreya1803@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <!-- Section nav (desktop only) -->
+  <nav class="side-nav" aria-label="Sections">
+    <div class="side-nav__track" aria-hidden="true"><div class="side-nav__progress"></div></div>
+    <a href="#brief"><span>The brief</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#research"><span>Research</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#constraints"><span>Constraints</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#final-design"><span>Final design</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#edge-cases"><span>Edge cases</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#exploration"><span>Exploration</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#future-scope"><span>Future scope</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+    <a href="#prototype"><span>Prototype</span><i class="side-nav__icon" aria-hidden="true"></i></a>
+  </nav>
+
+  <main id="main" class="page">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="text">
+        <h1 class="hero__title">No more switching between CRM and Google Maps</h1>
+        <p class="hero__sub">See your leads on a map, prioritise by proximity and act.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product Designer (end-to-end)</dd></div>
+          <div><dt>Team</dt><dd>Pratik Khope (Business Analyst) and me</dd></div>
+          <div><dt>Duration</dt><dd>2 Weeks</dd></div>
+        </dl>
+      </div>
+      <figure class="media media--wide media--hero">
+        <!-- TODO image: final Map View, website and mobile side by side (Figma has a placeholder here) -->
+        <div class="media-placeholder media-placeholder--wide" role="img" aria-label="Image coming soon: final Map View, website and mobile side by side"><span>Image: final Map View, website and mobile side by side</span></div>
+        <figcaption>The final Map View on website and mobile</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 01 BRIEF ============ -->
+    <section id="brief" class="text">
+      <p class="eyebrow">Brief</p>
+      <h2>Need a Map view under Lead and Contact</h2>
+      <h4>Problem</h4>
+      <ul class="bullets">
+        <li>The lead list only told agents who to contact, never where they were.</li>
+        <li>Agents switched from the CRM to Google Maps for every visit, stitching routes manually.</li>
+        <li>With 7,000+ leads per account and no way to filter by proximity, agents were guessing routes.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 02 RESEARCH ============ -->
+    <section id="research" class="stack-64">
+      <div class="text stack-24">
+        <div class="stack-16">
+          <p class="eyebrow">Research</p>
+          <h2>How field agents plan their visits today</h2>
+        </div>
+        <ol class="flow">
+          <li class="chip chip--13">Kylas lead list</li>
+          <li class="chip chip--13">Copy address</li>
+          <li class="chip chip--13">Google Maps</li>
+          <li class="chip chip--13">Plan route manually</li>
+        </ol>
+        <div class="stack-12">
+          <h4>What field agents deal with, without a map view</h4>
+          <ul class="bullets">
+            <li>More time is spent planning routes and switching between the CRM and Google Maps.</li>
+            <li>Without proximity context, agents visit whoever is next on the list instead of the closest or highest-priority lead.</li>
+            <li>Route planning without a map is expensive: wasted fuel, overlapping visits and missed clusters nearby.</li>
+            <li>Kylas already stores addresses, scores and deal values, but none of it is actionable in the field.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text stack-16">
+        <h2>Learning from Google Maps, Zoho and Airbnb</h2>
+        <p>Few Questions -</p>
+        <ul class="bullets">
+          <li>How do they balance the list and the map in a split view?</li>
+          <li>Why do they split the list and map 70:30?</li>
+          <li>What happens on hover and click for a pin vs a card, and how do they stay in sync?</li>
+          <li>How much data does each card show, and what did they choose to hide?</li>
+          <li>Where do actions sit, and how many taps does it take to reach them?</li>
+          <li>How do they keep the map readable when there are too many pins in one area?</li>
+        </ul>
+      </div>
+
+      <!-- Website patterns -->
+      <div class="stack-12">
+        <div class="text"><p class="media-title">Website</p></div>
+        <figure class="media">
+          <img src="images/map-view/research-website.webp" width="640" height="328" loading="lazy" alt="Website patterns: Google Maps, Airbnb and Zoho, each showing a list beside a map." />
+          <figcaption>Website patterns from Google Maps, Zoho and Airbnb</figcaption>
+        </figure>
+        <div class="text stack-12">
+          <p class="media-title">Insight</p>
+          <ul class="bullets">
+            <li>Users can perform the same action from both the list and the map.</li>
+            <li>Top 5 details at a glance on both list and map cards, to scan and compare without opening the full record.</li>
+            <li>Popup on the map while hovering on the list connects lead data to its location, reduce mental matching.</li>
+            <li>A collapsible list with a 70:30 map to list layout puts the map first while keeping the list close.</li>
+          </ul>
+          <p class="note note--12">Pain point: when pins overlap, it’s hard to tell how many leads are there or see each location.</p>
+        </div>
+      </div>
+
+      <!-- Mobile patterns -->
+      <div class="stack-12">
+        <div class="text"><p class="media-title">Mobile</p></div>
+        <figure class="media">
+          <img src="images/map-view/research-mobile.webp" width="640" height="286" loading="lazy" alt="Four mobile map screens from Airbnb, Google Maps and Zoho with cards over the map." />
+          <figcaption>Mobile patterns from Google Maps, Zoho and Airbnb</figcaption>
+        </figure>
+        <div class="text stack-12">
+          <p class="media-title">Insight</p>
+          <ul class="bullets">
+            <li>The top 3 most-used actions sit directly on the card.</li>
+            <li>An editable search radius controls how many nearby leads are shown, instead of everything at once.</li>
+            <li>A 50:50 map and list split by default, with a sheet that resizes to the user’s focus.</li>
+            <li>Since mobile screens are compact, Map (0–80%) and list (10–80%) can be resized based on the user's focus/needs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 CONSTRAINTS ============ -->
+    <section id="constraints" class="stack-24">
+      <div class="text stack-16">
+        <p class="eyebrow">Constraints</p>
+        <h2>Building on what already exists</h2>
+        <p>Keep the header consistency with existing views, helping users switch to Map View without relearning.</p>
+      </div>
+      <figure class="media">
+        <img src="images/map-view/constraints-headers.webp" width="640" height="186" loading="lazy" alt="Three Kylas list headers: List view, Kanban View and the new Map view, all with the same controls." />
+        <figcaption>Same list (Consistent with existing workflows)</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 04 FINAL DESIGN ============ -->
+    <section id="final-design" class="stack-64">
+      <div class="stack-24">
+        <div class="text">
+          <p class="eyebrow">Final design</p>
+          <h3>Website</h3>
+        </div>
+        <figure class="media">
+          <img src="images/map-view/final-website.webp" width="644" height="363" loading="lazy" alt="Final Map View on the website: a collapsible lead list beside a map with a search radius and coloured pins, marked 1 to 4." />
+          <ol class="notes">
+            <li><strong>Collapsible List:</strong> Helps agents spot high-density areas at a glance, without pins overlapping on a crowded map.</li>
+            <li><strong>70–30 Layout:</strong> Agents think about clients by location, so the map gets the most space and the list  for quick details.</li>
+            <li><strong>Radius for Spatial Awareness:</strong> Gives the user an immediate sense of the real-world area size and density.</li>
+            <li><strong>Colour</strong> According to distance, to understand it visually, faster and better.</li>
+          </ol>
+        </figure>
+      </div>
+
+      <div class="stack-24">
+        <div class="text"><h3>Mobile</h3></div>
+        <figure class="media">
+          <img src="images/map-view/final-mobile.webp" width="640" height="359" loading="lazy" alt="Final Map View on mobile: map and lead list stacked half and half, with a drag handle, marked 1 and 2." />
+          <ol class="notes">
+            <li><strong>50–50 Layout:</strong> Stacked half and half. That way, both stay usable.</li>
+            <li><strong>Drag Handle</strong> Agent controls how much screen they give to each</li>
+          </ol>
+        </figure>
+      </div>
+
+      <div class="stack-24">
+        <div class="text decision">
+          <p class="label">Key decision</p>
+          <h4>Why not auto-fetch location in the filter? (During tech discussion)</h4>
+          <p>Auto-fetching nearby leads would have prevented empty states, but it would trigger API calls and consume user credits without their action. Instead, we guided users to start a search when they were ready.</p>
+        </div>
+        <figure class="media">
+          <img src="images/map-view/final-search.webp" width="640" height="359" loading="lazy" alt="Map View with the Filter Prospects panel open to search by company address and radius." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 EDGE CASES ============ -->
+    <section id="edge-cases" class="stack-24">
+      <div class="text"><p class="eyebrow">Edge cases</p></div>
+      <figure class="media">
+        <img src="images/map-view/edge-cases.webp" width="640" height="361" loading="lazy" alt="Map View empty state: No leads found nearby, with a prompt to expand the radius." />
+      </figure>
+      <div class="text">
+        <ul class="steps steps--even">
+          <li class="card"><span class="label">Use case 1</span><strong>First-time users</strong><span>Who hadn’t applied any filters yet, or users who couldn’t find leads in their current search area.</span></li>
+          <li class="card"><span class="label">Use case 2</span><strong>Small search radius</strong><span>A user has already applied a radius filter (e.g. 2 km), but no leads exist within that area.</span></li>
+          <li class="card"><span class="label">Use case 3</span><strong>No location data available</strong><span>Prevented users from assuming the map was broken when leads lacked GPS coordinates.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 06 EXPLORATION ============ -->
+    <section id="exploration" class="stack-64">
+      <div class="stack-24">
+        <div class="text stack-12">
+          <p class="eyebrow">Exploration</p>
+          <h3>From AI-generated wireframes to multiple variations to the final design</h3>
+          <p><strong class="dark">AI prompt on Claude MCP:</strong> “This is the existing lead screen from Kylas Sales CRM. We are now introducing a Map View where field agents can find and visit nearby leads. The current cards feel too detailed for this workflow. I want to explore simpler, more scannable card designs that help agents quickly understand who the lead is, how far away they are, their priority, and the actions they can take immediately.”</p>
+        </div>
+        <figure class="media">
+          <img src="images/map-view/exploration-ai.webp" width="640" height="291" loading="lazy" alt="AI-generated lead list with search, Hot/Warm/Cold chips and lead cards showing distance and status." />
+          <figcaption>AI-generated screen</figcaption>
+        </figure>
+      </div>
+
+      <div class="stack-24">
+        <div class="text"><h3>In a meeting we finalised what a sales agent needs on the card</h3></div>
+        <figure class="media">
+          <img src="images/map-view/exploration-cards.webp" width="640" height="320" loading="lazy" alt="Lead card variations showing name, area, distance, phone, email and direction actions." />
+        </figure>
+      </div>
+
+      <div class="stack-24">
+        <div class="text"><h3>Tabs list and map view</h3></div>
+        <figure class="media">
+          <img src="images/map-view/exploration-tabs.webp" width="640" height="157" loading="lazy" alt="Three list and map tab designs with notes; the Listing / Map pill tabs are marked as accepted." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 07 FUTURE SCOPE ============ -->
+    <section id="future-scope" class="text stack-24">
+      <p class="eyebrow">Future scope</p>
+      <article class="stack-24">
+        <div class="stack-12">
+          <h3>AI search on mobile</h3>
+          <p>AI search on mobile, so that people don’t have to go inside and can access the map view for leads and contacts upfront.</p>
+        </div>
+        <figure class="media media--flush">
+          <img src="images/map-view/future-ai-search.webp" width="640" height="359" loading="lazy" alt="Mobile concept: AI search for finding leads near a place, then showing them on the map." />
+        </figure>
+      </article>
+    </section>
+
+    <!-- ============ 08 PROTOTYPE ============ -->
+    <section id="prototype" class="stack-24">
+      <div class="text"><p class="eyebrow">Prototype</p></div>
+      <figure class="media">
+        <!-- TODO: website prototype embed (Figma has a placeholder here) -->
+        <div class="media-placeholder" role="img" aria-label="Website prototype coming soon"><span>Image: website prototype (embed)</span></div>
+      </figure>
+      <figure class="media">
+        <!-- TODO: mobile prototype embed (Figma has a placeholder here) -->
+        <div class="media-placeholder" role="img" aria-label="Mobile prototype coming soon"><span>Image: mobile prototype (embed)</span></div>
+      </figure>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same sign-off as the bottom of the portfolio -->
+  <footer class="site-footer">
+    <span class="site-footer__name">SHREYA SINHA</span>
+    <nav class="site-footer__links" aria-label="Social">
+      <a class="site-footer__link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="site-footer__link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+      <a class="site-footer__link" href="mailto:sinhashreya1803@gmail.com">Email</a>
+    </nav>
+  </footer>
+
+  <script src="js/case-study.js" defer></script>
+</body>
+</html>
