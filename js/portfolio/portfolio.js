@@ -28,6 +28,18 @@ class Portfolio {
       row.addEventListener('blur', () => this.wPv(null));
     });
 
+    // profile photos: on touch screens, swiping sideways swaps the front and back photo (hover does it with a mouse)
+    const stack = document.querySelector('.hero__stack');
+    let startX = null, startY = 0;
+    stack.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { startX = e.clientX; startY = e.clientY; } });
+    stack.addEventListener('pointercancel', () => { startX = null; });
+    stack.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY; startX = null;
+      if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;   // a tap or an up/down scroll, not a swipe
+      if (stack.dataset.swapped) delete stack.dataset.swapped; else stack.dataset.swapped = 'true';
+    });
+
     document.querySelector('.portfolio-nav__back').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.enterGarden(true); });
     document.querySelector('.thanks__email').addEventListener('click', this.copy);
   }

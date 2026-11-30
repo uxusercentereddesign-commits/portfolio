@@ -886,6 +886,7 @@ h1, h2, h3 { text-wrap: balance; }
   position: relative;
   width: 100%;
   aspect-ratio: 498 / 536;
+  touch-action: pan-y;   /* a sideways swipe swaps the photos (portfolio.js); up/down still scrolls the page */
 }
 .hero__frame {
   position: absolute;
@@ -908,6 +909,9 @@ h1, h2, h3 { text-wrap: balance; }
   .hero__stack:hover .hero__frame[data-photo="1"] { z-index: 1; transform: translateX(10%) rotate(4deg) scale(.88); box-shadow: none; }
   .hero__stack:hover .hero__frame[data-photo="2"] { z-index: 2; transform: none; box-shadow: 0 30px 50px -34px rgba(46, 36, 24, .45); }
 }
+/* on touch screens a sideways swipe does the same swap (portfolio.js sets data-swapped) */
+.hero__stack[data-swapped="true"] .hero__frame[data-photo="1"] { z-index: 1; transform: translateX(10%) rotate(4deg) scale(.88); box-shadow: none; }
+.hero__stack[data-swapped="true"] .hero__frame[data-photo="2"] { z-index: 2; transform: none; box-shadow: 0 30px 50px -34px rgba(46, 36, 24, .45); }
 .hero__content { flex: 1 1 380px; min-width: 0; }
 .hero__title {
   margin: 0 0 28px;
