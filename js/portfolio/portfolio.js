@@ -28,17 +28,42 @@ class Portfolio {
       row.addEventListener('blur', () => this.wPv(null));
     });
 
-    // profile photos: on touch screens, swiping sideways swaps the front and back photo (hover does it with a mouse)
+    // profile photos on touch screens: the front photo follows your finger; swipe it far enough and it flies
+    // off to that side and tucks in behind, bringing the other photo to the front (hover does the swap with a mouse)
     const stack = document.querySelector('.hero__stack');
-    let startX = null, startY = 0;
-    stack.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { startX = e.clientX; startY = e.clientY; } });
-    stack.addEventListener('pointercancel', () => { startX = null; });
-    stack.addEventListener('pointerup', e => {
-      if (startX === null) return;
-      const dx = e.clientX - startX, dy = e.clientY - startY; startX = null;
-      if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;   // a tap or an up/down scroll, not a swipe
-      if (stack.dataset.swapped) delete stack.dataset.swapped; else stack.dataset.swapped = 'true';
+    const front = () => stack.querySelector(stack.dataset.swapped ? '[data-photo="2"]' : '[data-photo="1"]');
+    let drag = null;
+    stack.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      drag = { x: e.clientX, y: e.clientY, dx: 0, card: front(), side: false };
     });
+    stack.addEventListener('pointermove', e => {
+      if (!drag) return;
+      drag.dx = e.clientX - drag.x;
+      if (!drag.side && Math.abs(drag.dx) > 8 && Math.abs(drag.dx) > Math.abs(e.clientY - drag.y)) {
+        drag.side = true; stack.setPointerCapture(e.pointerId); drag.card.style.transition = 'none';
+      }
+      if (drag.side) drag.card.style.transform = 'translateX(' + drag.dx + 'px) rotate(' + (drag.dx / 25).toFixed(1) + 'deg)';
+    });
+    const release = () => {
+      if (!drag) return;
+      const { card, dx, side } = drag; drag = null;
+      if (!side) return;
+      if (Math.abs(dx) < 60) { card.style.transition = ''; card.style.transform = ''; return; }   // not far enough: springs back
+      const dir = Math.sign(dx);
+      card.animate([{ transform: card.style.transform }, { transform: 'translateX(' + dir * 115 + '%) rotate(' + dir * 14 + 'deg)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
+        .finished.then(a => {
+          if (stack.dataset.swapped) delete stack.dataset.swapped; else stack.dataset.swapped = 'true';
+          card.style.transform = 'translateX(' + dir * 115 + '%) rotate(' + dir * 14 + 'deg)';   // start the tuck-in from out at the side
+          card.getAnimations().forEach(x => x.cancel());
+          card.style.zIndex = '0';                                 // slides in behind the new front photo, never over it
+          card.offsetWidth;
+          card.style.transition = ''; card.style.transform = '';   // CSS eases it into the back spot
+          setTimeout(() => { card.style.zIndex = ''; }, 600);
+        });
+    };
+    stack.addEventListener('pointerup', release);
+    stack.addEventListener('pointercancel', release);
 
     document.querySelector('.portfolio-nav__back').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.enterGarden(true); });
     document.querySelector('.thanks__email').addEventListener('click', this.copy);
