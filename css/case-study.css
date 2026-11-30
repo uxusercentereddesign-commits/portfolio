@@ -22,7 +22,6 @@
   /* side nav (from portfolio) */
   --nav-green: #5e6b3a;
   --nav-brown: #2e2418;
-  --nav-muted: #8a7a66;
   --nav-cream: #efe6d4;
 
   /* type */
@@ -221,16 +220,15 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--nav-muted);
+  color: var(--body);   /* full strength: 5.39:1 on the page background (WCAG AA) */
   text-decoration: none;
   transition: color 0.3s;
 }
 .side-nav a span {
   display: inline-block;
-  opacity: 0.5;
   white-space: nowrap;
   transform-origin: right center;
-  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.3s;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 /* a little further from the edge when the page has wide margins */
 @media (min-width: 1460px) { .side-nav { right: 28px; } }
@@ -245,10 +243,9 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 }
 
 .side-nav a.is-done { color: var(--nav-green); }
-.side-nav a.is-done span { opacity: 0.7; }
 
 .side-nav a.is-active { color: var(--nav-brown); }
-.side-nav a.is-active span { opacity: 1; font-weight: 600; transform: scale(1.32); }
+.side-nav a.is-active span { font-weight: 600; transform: scale(1.32); }
 /* the current section's dot blooms into a flower (the flower sits over the dot and grows in) */
 .side-nav__icon::after {
   content: "";
@@ -261,7 +258,7 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .side-nav a.is-active .side-nav__icon::after { transform: scale(1) rotate(45deg); }
 /* hover: the label darkens and nudges left (only on devices with a mouse; after the states so it wins) */
 @media (hover: hover) {
-  .side-nav a:hover span { opacity: 1; transform: translateX(-4px); }
+  .side-nav a:hover span { transform: translateX(-4px); }
   .side-nav a.is-active:hover span { transform: scale(1.32) translateX(-4px); }
 }
 
