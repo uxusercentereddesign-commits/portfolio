@@ -82,13 +82,13 @@ class Component extends GardenLife {
       el.style.height = Math.round(heightFor(w)) + 'px';
       el.style.setProperty('--pad', Math.round(k * w) + 'px');
     };
-    // right of the panel, level with the row, kept on screen
+    // right of the panel, centred top to bottom in the space beside it
     const place = () => {
-      const side = (row.closest('aside') || row).getBoundingClientRect(), r = row.getBoundingClientRect();
+      const side = (row.closest('aside') || row).getBoundingClientRect();
       size(side);
       backdrop.style.left = side.right + 'px';
       const H = el.offsetHeight;
-      el.style.translate = (side.right + GAP) + 'px ' + Math.max(8, Math.min(innerHeight - H - 8, r.top + r.height / 2 - H / 2)) + 'px';
+      el.style.translate = (side.right + GAP) + 'px ' + Math.max(8, (innerHeight - H) / 2) + 'px';   // centred in the space, whichever row is hovered
     };
 
     img.addEventListener('load', () => { delete el.dataset.swap; if (img.naturalWidth) imgRatio = img.naturalHeight / img.naturalWidth; if (row) place(); });

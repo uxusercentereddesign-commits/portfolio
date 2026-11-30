@@ -23,6 +23,7 @@
   --primitive-bark-700: #5E3A22;
   --primitive-rust-500: #9C5230;
   --primitive-clay-400: #C9774F;
+  --primitive-sun-300: #F2C76B;
   --primitive-olive-600: #5E6B3A;
   --primitive-tan-500: #A08660;
   --primitive-tan-300: #CDBB9C;
@@ -40,6 +41,23 @@
   --color-text-faint: var(--primitive-brown-400);
   --color-accent: var(--primitive-rust-500);
   --color-accent-soft: var(--primitive-clay-400);
+  --color-flower-centre: var(--primitive-sun-300);
+  --color-flower-ink: #2A2620;      /* same ink and colours as the garden's click flowers (click-flowers.js) */
+  --color-flower-leaf: #A7C49A;
+  --color-flower-rose: #E77A8A;
+  --color-flower-lily: #F2B8C6;
+  --color-flower-stamen: #B8642E;
+  --color-bloom-leaf: #8FB07E;          /* top-view watercolour flowers (wild rose, forget-me-not) */
+  --color-bloom-leaf-vein: #5E7A4E;
+  --color-bloom-centre: #E9B949;
+  --color-bloom-seed: #B5762A;
+  --color-bloom-fleck: #C2455E;
+  --color-bloom-wildrose-inner: #F6C9D2;
+  --color-bloom-wildrose-outer: #E48A9B;
+  --color-bloom-wildrose-edge: #C9677A;
+  --color-bloom-forgetmenot-inner: #C9DAF0;
+  --color-bloom-forgetmenot-outer: #7E9FD0;
+  --color-bloom-forgetmenot-edge: #5B7DB3;
   --color-accent-strong: var(--primitive-bark-700);
   --color-leaf: var(--primitive-olive-600);
   --color-border-dashed: var(--primitive-tan-500);
@@ -266,8 +284,8 @@ h1, h2, h3 { text-wrap: balance; }
 .garden-panel__work-list { display: flex; flex-direction: column; border-top: 1px solid rgba(90, 74, 56, .16); }
 .garden-panel__card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: baseline;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
   gap: 12px;
   padding: 18px 0;
   border-bottom: 1px solid rgba(90, 74, 56, .16);
@@ -291,6 +309,72 @@ h1, h2, h3 { text-wrap: balance; }
 @media (hover: hover) {
   .garden-panel__card:hover { padding-left: 6px; }
   .garden-panel__card:hover::before { opacity: 1; }
+}
+/* a flower before each project. Two styles live in each row and data-flower-style on the list picks one:
+   "top" = top-view watercolour (wild rose, forget-me-not), "side" = hand-drawn with a stem (rose, lily) */
+.garden-panel__work-list[data-flower-style="top"] .garden-panel__card-flower,
+.garden-panel__work-list[data-flower-style="side"] .garden-panel__card-bloom { display: none; }
+.garden-panel__card-flower { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.garden-panel__card-bloom { margin-top: -2px; overflow: visible; transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+@media (hover: hover) {
+  .garden-panel__card:hover .garden-panel__card-flower { transform: rotate(-8deg); }   /* sways on its stem */
+}
+
+/* top-view flowers rest as a closed bud and bloom open when the row is hovered:
+   the petals unfold one after another, then the flecks and leaves follow (touch screens just show them open) */
+.bloom__petal-wrap,
+.bloom__centre,
+.bloom__seed { transform-box: view-box; transform-origin: 0 0; }   /* grow from the flower's centre */
+.bloom__leaf-wrap { transform-box: fill-box; transform-origin: 0% 50%; }   /* grow out from the leaf's base */
+@media (hover: hover) {
+  .bloom__petal-wrap { transform: scale(.5) rotate(-28deg); transition: transform .55s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 45ms); }
+  .bloom__centre, .bloom__seed { transform: scale(.7); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .bloom .bloom__fleck { opacity: 0; transition: opacity .3s .25s; }
+  .bloom__leaf-wrap { transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1) .15s; }   /* tucked away in the bud */
+  .garden-panel__card:hover .bloom__petal-wrap,
+  .garden-panel__card:hover .bloom__centre,
+  .garden-panel__card:hover .bloom__seed,
+  .garden-panel__card:hover .bloom__leaf-wrap { transform: none; }
+  .garden-panel__card:hover .bloom .bloom__fleck { opacity: .7; }
+  .garden-panel__card:hover .garden-panel__card-bloom { transform: scale(1.3); }   /* opens out bigger than the bud */
+}
+
+/* Bloom: top-view watercolour flower (soft gradient petals with a rough watercolour edge) */
+.bloom-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.bloom__petal { fill: var(--bloom-petal); stroke: var(--bloom-petal-edge); stroke-width: .5; opacity: .92; }
+.bloom__crease { fill: none; stroke: var(--bloom-petal-edge); stroke-width: .5; stroke-linecap: round; opacity: .5; }
+.bloom__leaf { fill: var(--color-bloom-leaf); opacity: .85; }
+.bloom__vein { fill: none; stroke: var(--color-bloom-leaf-vein); stroke-width: .5; opacity: .6; }
+.bloom__centre { fill: var(--color-bloom-centre); }
+.bloom__seed { fill: var(--color-bloom-seed); }
+.bloom__fleck { fill: var(--color-bloom-fleck); opacity: .7; }
+.bloom--wildrose { --bloom-petal: url(#bloom-petal-wildrose); --bloom-petal-edge: var(--color-bloom-wildrose-edge); }
+.bloom--forgetmenot { --bloom-petal: url(#bloom-petal-forgetmenot); --bloom-petal-edge: var(--color-bloom-forgetmenot-edge); }
+.bloom__stop--wildrose-inner { stop-color: var(--color-bloom-wildrose-inner); }
+.bloom__stop--wildrose-outer { stop-color: var(--color-bloom-wildrose-outer); }
+.bloom__stop--forgetmenot-inner { stop-color: var(--color-bloom-forgetmenot-inner); }
+.bloom__stop--forgetmenot-outer { stop-color: var(--color-bloom-forgetmenot-outer); }
+
+/* Flower: small hand-drawn flower in the garden's click-flower style
+   (an off-register watercolour fill under an ink outline). Modifiers pick the species. */
+.flower__ink { fill: none; stroke: var(--color-flower-ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.flower__line { fill: none; stroke: var(--color-flower-ink); stroke-width: .6; stroke-linecap: round; opacity: .65; }
+.flower__leaf { fill: var(--color-flower-leaf); opacity: .7; }
+.flower__petal { fill: var(--flower-petal); opacity: .55; }
+.flower__petal--inner { opacity: .35; }
+.flower__stamen { fill: var(--color-flower-stamen); stroke: var(--color-flower-ink); stroke-width: .5; }
+.flower--rose { --flower-petal: var(--color-flower-rose); }
+.flower--lily { --flower-petal: var(--color-flower-lily); }
+.flower--lily .flower__petal { opacity: .7; }
+
+/* side-view flowers also rest as a bud and open on hover: the head grows out of the stem
+   (the rose from a small closed bud, the lily from a narrow folded bud); touch screens show them open */
+.flower__head { transform-box: view-box; transform-origin: 0 0; }   /* the head's base, where it meets the stem */
+@media (hover: hover) {
+  .flower--rose .flower__head { transform: scale(.45); }
+  .flower--lily .flower__head { transform: scale(.3, .75); }
+  .flower__head { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+  .garden-panel__card:hover .flower__head { transform: none; }
 }
 .garden-panel__card-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .garden-panel__card-title { font-family: var(--font-serif); font-size: 16px; line-height: 1.2; }
@@ -1115,7 +1199,7 @@ h1, h2, h3 { text-wrap: balance; }
 .side-nav__bud { transform: scale(0); transform-origin: 6px 6px; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .side-nav__link[data-state="active"] .side-nav__bud { transform: scale(1) rotate(45deg); }
 .side-nav__petal { fill: var(--color-accent-soft); }
-.side-nav__centre { fill: #F2C76B; }
+.side-nav__centre { fill: var(--color-flower-centre); }
 
 /* Cover preview beside the garden panel's project rows. app.js sets its size (filling the space right
    of the panel) and position (translate); hidden it sits small and see-through, showing it pops to full

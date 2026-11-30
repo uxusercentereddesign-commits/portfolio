@@ -301,6 +301,7 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.04);   /* the picture has its own soft rounded corners; push them outside the frame so the frame's 12px corners show cleanly */
 }
 .hero-frame__screen {
   position: relative;   /* sits above the background image */
@@ -312,6 +313,12 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   border-radius: 12px;
   box-shadow: 0 12px 40px rgba(60, 50, 30, 0.18);
 }
+
+/* hero frame with screens instead of a video (Map View): the website, with the phone overlapping its right edge */
+.hero-frame__stage { position: relative; padding-right: 11%; }   /* room for the part of the phone that sticks out */
+.hero-frame__device { display: block; height: auto; filter: drop-shadow(0 12px 28px rgba(60, 50, 30, 0.22)); }
+.hero-frame__device--desktop { width: 100%; }
+.hero-frame .hero-frame__device--phone { position: absolute; right: 0; bottom: 0; width: 20%; }   /* beats .media img { width: 100% } */
 
 /* stand-in for an image that hasn't been added yet (shows what goes there) */
 .media-placeholder {
