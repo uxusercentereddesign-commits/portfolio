@@ -103,6 +103,23 @@ class Portfolio {
   mountHScroll() {
     const wrap = document.querySelector('[data-hs]'), track = wrap.querySelector('[data-hs-track]'), bar = wrap.querySelector('[data-hs-bar]');
     const pin = wrap.querySelector('[data-hs-pin]');
+    // phones: no pinning, the strip is swiped sideways on its own and the bar follows the swipe
+    if (document.documentElement.dataset.layout === 'mobile') {
+      const fit = () => {
+        wrap.style.marginLeft = '0px'; wrap.style.marginLeft = (-wrap.getBoundingClientRect().left) + 'px';
+        wrap.style.width = document.documentElement.clientWidth + 'px';
+        const section = wrap.parentElement;
+        wrap.style.setProperty('--hs-left', Math.max(16, Math.round(section.getBoundingClientRect().left + parseFloat(getComputedStyle(section).paddingLeft))) + 'px');
+      };
+      const follow = () => {
+        const room = track.scrollWidth - track.clientWidth;
+        bar.style.transform = 'scaleX(' + (room > 0 ? Math.min(1, track.scrollLeft / room) : 0).toFixed(3) + ')';
+      };
+      fit(); follow();
+      track.addEventListener('scroll', follow, { passive: true });
+      window.addEventListener('resize', () => { fit(); follow(); });
+      return;
+    }
     let dist = 0, stickTop = 0;   // how far the strip slides; where on screen the pin sticks
     const size = () => {
       // full screen width without the scrollbar (100vw would include it)
