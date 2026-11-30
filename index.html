@@ -8,6 +8,7 @@
 
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/video-controls.css">
   <!-- Back from a case study (index.html#garden or #work): cover the page from the very first frame,
        before anything is drawn; app.js (openFromLink) then fades the cover away -->
   <script>if (/^#[a-z-]+$/.test(location.hash)) document.documentElement.dataset.arriving = 'true';</script>
@@ -99,9 +100,9 @@
             <span class="garden-panel__name">Shreya <em class="name-accent">Sinha</em></span>
             <p class="garden-panel__bio">An architect turned <span class="garden-panel__bio-strong">product designer</span> at <span class="garden-panel__bio-strong">Kylas Sales CRM</span> with <span class="garden-panel__bio-strong">2.5 years</span> of experience, designing end-to-end with AI, from research to final handoff. I think in systems, care deeply about the people I design for, and try to find the sweet spot where business goals, technology and user needs meet.</p>
             <div class="garden-panel__links" data-g-links="1">
-              <a class="garden-panel__link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume ↗</a>
-              <a class="garden-panel__link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn ↗</a>
-              <a class="garden-panel__link" href="mailto:sinhashreya1803@gmail.com">Email ↗</a>
+              <a class="garden-panel__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
+              <a class="garden-panel__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
+              <a class="garden-panel__link text-link" href="mailto:sinhashreya1803@gmail.com">Email</a>
             </div>
           </div>
 
@@ -110,25 +111,21 @@
           <div class="garden-panel__work" data-g-work="1">
             <div class="garden-panel__work-head">
               <span>selected work</span>
-              <span>02</span>
             </div>
             <div class="garden-panel__work-list">
-              <!-- One row per project; data-preview is the picture shown beside the row on hover -->
-              <a class="garden-panel__card" href="marketing-dashboard.html?from=garden" target="_blank" rel="noopener" data-preview="images/portfolio/md-card-cover-169.png">
-                <span class="garden-panel__card-num">01</span>
+              <!-- One row per project; data-preview is the picture shown beside the row on hover,
+                   data-preview-video (optional) plays on top of that picture, as in the case study hero -->
+              <a class="garden-panel__card" href="marketing-dashboard.html?from=garden" target="_blank" rel="noopener" data-preview="images/marketing-dashboard/hero-bg.webp" data-preview-video="images/marketing-dashboard/hero.mp4">
                 <span class="garden-panel__card-text">
                   <span class="garden-panel__card-title">Marketing Dashboard</span>
-                  <span class="garden-panel__card-tag">Web Design</span>
+                  <span class="garden-panel__card-tag">Meta, Google, Email and WhatsApp campaigns, tracked in one place next to the CRM funnel.</span>
                 </span>
-                <span class="garden-panel__card-arrow">↗</span>
               </a>
               <a class="garden-panel__card" href="map-view.html?from=garden" target="_blank" rel="noopener" data-preview="images/portfolio/mv-card-cover-169.png">
-                <span class="garden-panel__card-num">02</span>
                 <span class="garden-panel__card-text">
                   <span class="garden-panel__card-title">Map View on Lead Page</span>
                   <span class="garden-panel__card-tag">Web + Mobile</span>
                 </span>
-                <span class="garden-panel__card-arrow">↗</span>
               </a>
             </div>
           </div>
@@ -276,14 +273,14 @@
     <div class="portfolio" hidden>
 
       <nav class="portfolio-nav">
-        <a class="portfolio-nav__back" href="#">
+        <a class="portfolio-nav__back text-link" href="#">
           <span>↰</span>
           <span>back to your garden</span>
         </a>
         <div class="portfolio-nav__links">
-          <a class="portfolio-nav__link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
-          <a class="portfolio-nav__link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
-          <a class="portfolio-nav__link" href="mailto:sinhashreya1803@gmail.com">Email</a>
+          <a class="portfolio-nav__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
+          <a class="portfolio-nav__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
+          <a class="portfolio-nav__link text-link" href="mailto:sinhashreya1803@gmail.com">Email</a>
         </div>
       </nav>
 
@@ -302,7 +299,7 @@
             <p class="hero__text">An <span class="bio-word--architect">Architect</span> turned <span class="bio-word--designer">Product Designer</span> at Kylas Sales CRM with 2.5 years of experience, designing end-to-end with AI, from research to final handoff. I think in systems, care deeply about the people I design for, and try to find the sweet spot where business goals, technology and user needs meet.</p>
           </div>
           <div class="hero__actions">
-            <a class="pill-button pill-button--hero" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume ↗</a>
+            <a class="pill-button pill-button--hero" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
           </div>
         </div>
       </header>
@@ -311,7 +308,6 @@
       <section class="work" id="work" data-screen-label="Project Cards">
         <div class="section-head">
           <h2 class="section-title section-title--projects">Projects</h2>
-          <span class="eyebrow section-head__meta">SELECTED WORK · 02</span>
         </div>
         <div class="project-list">
           <!-- One card per project; data-project="md" gives the first cover its purple background (style.css) -->
@@ -320,10 +316,10 @@
               <img class="project-card__img" src="images/portfolio/md-card-cover-169.png" alt="Marketing Dashboard">
             </div>
             <div class="project-card__body">
-              <span class="project-card__meta"><span class="project-card__num">01</span> / <span class="project-card__kind">WEB</span></span>
+              <span class="project-card__meta"><span class="project-card__kind">WEB</span></span>
               <h3 class="project-card__title"><span class="project-card__title-text">Marketing Dashboard</span></h3>
               <p class="project-card__desc"><span class="project-card__desc-text">A dashboard that brings Google &amp; Facebook ad performance, MQL to SQL, budget overview, and call &amp; email campaign tools together in one place — all powered by Kylas CRM.</span></p>
-              <span class="project-card__cta">View case study <span class="project-card__arrow">→</span></span>
+              <span class="project-card__cta">View case study</span>
             </div>
           </a>
           <a class="project-card" href="map-view.html" target="_blank" rel="noopener" data-project="map">
@@ -331,10 +327,10 @@
               <img class="project-card__img" src="images/portfolio/mv-card-cover-169.png" alt="Map View on Lead Page">
             </div>
             <div class="project-card__body">
-              <span class="project-card__meta"><span class="project-card__num">02</span> / <span class="project-card__kind">WEB + MOBILE</span></span>
+              <span class="project-card__meta"><span class="project-card__kind">WEB + MOBILE</span></span>
               <h3 class="project-card__title"><span class="project-card__title-text">Map View on Lead Page</span></h3>
               <p class="project-card__desc"><span class="project-card__desc-text">An interactive lead-mapping experience specially designed for mobile sales agents to visualize nearby leads, prioritize outreach, and take quick actions directly from the map.</span></p>
-              <span class="project-card__cta">View case study <span class="project-card__arrow">→</span></span>
+              <span class="project-card__cta">View case study</span>
             </div>
           </a>
         </div>
@@ -350,20 +346,17 @@
         </div>
         <div class="challenge-list">
           <a class="challenge-row" href="https://drive.google.com/file/d/1jDBbB6BAFr9Le-VLmFcKFMg6Et_jx79m/view?usp=drive_link" target="_blank">
-            <span class="challenge-row__num">01</span>
-            <span class="challenge-row__title">ICU Shift Change<span class="challenge-row__arrow">↗</span></span>
+            <span class="challenge-row__title">ICU Shift Change</span>
             <span class="challenge-row__meta">Google</span>
             <span class="challenge-row__meta">Healthcare</span>
           </a>
           <a class="challenge-row" href="https://drive.google.com/file/d/1j9Ocdw1sFLN5zC9Lnwb2E0OOCHaOb82h/view?usp=drive_link" target="_blank">
-            <span class="challenge-row__num">02</span>
-            <span class="challenge-row__title">Finance Management for Seniors<span class="challenge-row__arrow">↗</span></span>
+            <span class="challenge-row__title">Finance Management for Seniors</span>
             <span class="challenge-row__meta">IBM</span>
             <span class="challenge-row__meta">Fintech · Accessibility</span>
           </a>
           <a class="challenge-row" href="https://drive.google.com/file/d/1w0YDQkO19kQioABqfgUPOmIFMsGtb6t6/view?usp=drive_link" target="_blank">
-            <span class="challenge-row__num">03</span>
-            <span class="challenge-row__title">AI-Powered Healthcare Management<span class="challenge-row__arrow">↗</span></span>
+            <span class="challenge-row__title">AI-Powered Healthcare Management</span>
             <span class="challenge-row__meta">IBM</span>
             <span class="challenge-row__meta">Healthcare · AI</span>
           </a>
@@ -411,8 +404,8 @@
         <div class="thanks__bottom">
           <span class="thanks__sign">SHREYA SINHA</span>
           <div class="thanks__links">
-            <a class="thanks__link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
-            <a class="thanks__link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
+            <a class="thanks__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
+            <a class="thanks__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
           </div>
         </div>
       </footer>
@@ -433,9 +426,25 @@
   <!-- ================================================================
        Pieces the JS moves, shows and hides (their look is in style.css)
        ================================================================ -->
-  <!-- Small cover preview that follows the mouse over a garden panel project row -->
-  <div class="hover-preview" aria-hidden="true">
-    <div class="hover-preview__frame"><img class="hover-preview__img" alt=""></div>
+  <!-- Dim layer behind the hover preview, over the garden only -->
+  <div class="hover-backdrop" aria-hidden="true"></div>
+  <!-- Cover preview that fills the space right of the garden panel while a project row is hovered -->
+  <div class="hover-preview" aria-hidden="true" data-no-bloom="1">
+    <div class="hover-preview__frame">
+      <img class="hover-preview__img" alt="">
+      <div class="hover-preview__screen" data-video-player>
+        <video class="hover-preview__video" muted loop playsinline preload="none"></video>
+        <!-- mouse-only controls (the preview is a visual extra of the row link, so they stay out of the tab order) -->
+        <div class="video-controls" data-video-controls data-state="paused">
+          <button class="video-controls__play" type="button" tabindex="-1" aria-label="Play video">
+            <svg class="video-controls__icon video-controls__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+            <svg class="video-controls__icon video-controls__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4z"/></svg>
+          </button>
+          <input class="video-controls__timeline" type="range" min="0" max="1000" step="1" value="0" tabindex="-1" aria-label="Video timeline">
+          <span class="video-controls__time">0:00 / 0:00</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Label next to the cursor in the garden ("click to grow a flower ✿") -->
@@ -458,6 +467,7 @@
 
 <!-- Page logic, in order: feature parts (each extends the one before) → main.
      app.js starts the page at the bottom. -->
+<script src="js/video-controls.js"></script>
 <script src="js/portfolio/portfolio.js"></script>
 <script src="js/portfolio/click-flowers.js"></script>
 <script src="js/portfolio/garden-scene.js"></script>

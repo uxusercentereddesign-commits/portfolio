@@ -1,0 +1,103 @@
+/* =========================================================
+   Video controls — play/pause, timeline and time, overlaid on the
+   bottom of a video. Shared by the case study hero and the home
+   page's hover preview (js/video-controls.js wires them up).
+   Markup: a [data-video-player] wrapper holding the <video> and
+   a .video-controls[data-video-controls] bar.
+   ========================================================= */
+
+:root {
+  --video-controls-bg: rgba(46, 36, 24, 0.72);      /* dark brown at 72% */
+  --video-controls-ink: #FFFDF8;                    /* cream paper */
+  --video-controls-track: rgba(255, 253, 248, 0.3); /* cream at 30% */
+}
+
+.video-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--video-controls-bg);
+  color: var(--video-controls-ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s;
+}
+/* on mouse devices the bar hides while playing and comes back on hover, focus or pause */
+@media (hover: hover) {
+  .video-controls[data-state="playing"] { opacity: 0; }
+  [data-video-player]:hover .video-controls,
+  .video-controls:focus-within { opacity: 1; }
+}
+
+.video-controls__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+@media (hover: hover) { .video-controls__play:hover { background: var(--video-controls-track); } }
+.video-controls__play:focus-visible { outline: 2px solid var(--video-controls-ink); outline-offset: 1px; }
+
+.video-controls__icon { width: 16px; height: 16px; fill: currentColor; }
+.video-controls[data-state="playing"] .video-controls__icon--play,
+.video-controls[data-state="paused"] .video-controls__icon--pause { display: none; }
+
+.video-controls__timeline {
+  --progress: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.video-controls__timeline::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--video-controls-ink) var(--progress), var(--video-controls-track) var(--progress));
+}
+.video-controls__timeline::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--video-controls-ink) var(--progress), var(--video-controls-track) var(--progress));
+}
+.video-controls__timeline::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--video-controls-ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.video-controls__timeline::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--video-controls-ink);
+}
+.video-controls__timeline:focus-visible { outline: 2px solid var(--video-controls-ink); outline-offset: 4px; border-radius: 2px; }
+
+.video-controls__time {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}

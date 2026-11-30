@@ -9,6 +9,7 @@
   <!-- the same self-hosted fonts as the portfolio (Fraunces, DM Sans, IBM Plex Mono) -->
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/case-study.css" />
+  <link rel="stylesheet" href="css/video-controls.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,7 +53,7 @@
       <figure class="media media--wide media--hero">
         <div class="hero-frame">
           <img class="hero-frame__bg" src="images/marketing-dashboard/hero-bg.webp" width="2400" height="1366" alt="" />
-          <div class="hero-frame__screen">
+          <div class="hero-frame__screen" data-video-player>
             <video class="hero-frame__video" src="images/marketing-dashboard/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The final Marketing Dashboard in Kylas CRM"></video>
             <div class="video-controls" data-video-controls data-state="playing">
               <button class="video-controls__play" type="button" aria-label="Pause video">
@@ -609,6 +610,7 @@
     </nav>
   </footer>
 
+  <script src="js/video-controls.js" defer></script>
   <script src="js/case-study.js" defer></script>
 </body>
 </html>

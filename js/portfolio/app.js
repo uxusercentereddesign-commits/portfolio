@@ -61,30 +61,92 @@ class Component extends GardenLife {
     if (this.layer) this.layer.innerHTML = '';
   }
 
-  // Project-row hover preview: a small framed cover beside the garden panel, level with the hovered row.
-  // JS only places it and picks the picture; CSS does the pop in/out (data-active) and the glide when it moves.
+  // Project-row hover preview: a big framed cover filling the space right of the garden panel, level with
+  // the hovered row. Rows with data-preview-video play that video on top of the picture, like the case study hero.
+  // JS only sizes and places it and picks what to show; CSS does the pop in/out (data-active) and the glide.
   setupHoverPreview() {
-    const el = document.querySelector('.hover-preview'), img = el.querySelector('img'), W = 230;
-    let row = null;
-    // right of the panel (left if there's no room), level with the row, kept on screen
-    const place = () => {
-      const H = el.offsetHeight, r = row.getBoundingClientRect(), side = (row.closest('aside') || row).getBoundingClientRect();
-      let x = side.right + 24; if (x + W > innerWidth - 8) x = Math.max(8, side.left - W - 24);
-      el.style.translate = x + 'px ' + Math.max(8, Math.min(innerHeight - H - 8, r.top + r.height / 2 - H / 2)) + 'px';
+    const el = document.querySelector('.hover-preview'), img = el.querySelector('img'), video = el.querySelector('video');
+    const backdrop = document.querySelector('.hover-backdrop');
+    const GAP = 40, EDGE = 0, PAD = 40 / 1200;   // GAP: space around the preview; EDGE: frame border (none); PAD: video inset, same share as the case study hero
+    let row = null, imgRatio = 9 / 16, videoRatio = 9 / 16;   // height / width, updated once each file loads
+
+    // fill the space right of the panel; shrink if that would be taller than the screen
+    const size = side => {
+      const isVideo = el.dataset.video === 'true', k = isVideo ? PAD : 0, r = isVideo ? videoRatio : imgRatio;
+      const heightFor = w => (w - EDGE * 2 - 2 * k * w) * r + 2 * k * w + EDGE * 2;
+      let w = innerWidth - side.right - GAP * 2;
+      const maxH = innerHeight - GAP * 2;
+      if (heightFor(w) > maxH) w = (maxH - EDGE * 2 + EDGE * 2 * r) / ((1 - 2 * k) * r + 2 * k);
+      w = Math.max(230, Math.round(w));
+      el.style.width = w + 'px';
+      el.style.height = Math.round(heightFor(w)) + 'px';
+      el.style.setProperty('--pad', Math.round(k * w) + 'px');
     };
-    // match the frame's height to each picture once it loads, then re-centre it on the row
-    // (and fade the new picture in if it was a swap)
-    img.addEventListener('load', () => { delete el.dataset.swap; if (!img.naturalWidth) return; el.style.height = Math.round((W - 6) * img.naturalHeight / img.naturalWidth + 6) + 'px'; if (row) place(); });
+    // right of the panel, level with the row, kept on screen
+    const place = () => {
+      const side = (row.closest('aside') || row).getBoundingClientRect(), r = row.getBoundingClientRect();
+      size(side);
+      backdrop.style.left = side.right + 'px';
+      const H = el.offsetHeight;
+      el.style.translate = (side.right + GAP) + 'px ' + Math.max(8, Math.min(innerHeight - H - 8, r.top + r.height / 2 - H / 2)) + 'px';
+    };
+
+    img.addEventListener('load', () => { delete el.dataset.swap; if (img.naturalWidth) imgRatio = img.naturalHeight / img.naturalWidth; if (row) place(); });
     img.addEventListener('error', () => { delete el.dataset.swap; });
-    let hideT = 0;
-    this.wPv = (hovered, src) => {
-      row = this.noHover ? null : hovered;
+    video.addEventListener('loadedmetadata', () => { if (video.videoWidth) videoRatio = video.videoHeight / video.videoWidth; if (row) place(); });
+    addEventListener('resize', () => { if (row) place(); });
+
+    // load the first preview video (and its picture) once the page has finished loading,
+    // so it's ready by the time someone hovers; skipped on touch screens, which never show the preview
+    const first = document.querySelector('[data-preview-video]');
+    if (first && !this.noHover) {
+      const preload = () => {
+        new Image().src = first.dataset.preview;
+        video.preload = 'auto'; video.setAttribute('src', first.dataset.previewVideo);
+      };
+      if (document.readyState === 'complete') preload(); else addEventListener('load', preload, { once: true });
+    }
+
+    // opening the case study from a row carries on the video from where the preview got to:
+    // just before the link is followed, its href gets ?t=<seconds> (the case study seeks its hero video there)
+    document.querySelectorAll('[data-preview-video]').forEach(link => {
+      const base = link.getAttribute('href');
+      const carry = () => {
+        const t = video.getAttribute('src') === link.dataset.previewVideo ? Math.floor(video.currentTime) : 0;
+        link.setAttribute('href', t > 0 ? base + (base.includes('?') ? '&' : '?') + 't=' + t : base);
+      };
+      link.addEventListener('mousedown', carry);   // also covers middle-click and "open in new tab"
+      link.addEventListener('click', carry);       // keyboard Enter
+    });
+
+    // the preview stays open while the mouse is on the row or on the preview itself;
+    // leaving both hides it after a short pause (long enough to cross the gap between them)
+    let hideT = 0, playT = 0;
+    const hide = () => {
       clearTimeout(hideT);
-      // leaving a row: wait a moment, so moving straight onto the other row glides there instead of hiding
-      if (!row) { hideT = setTimeout(() => { el.dataset.active = 'false'; }, 120); return; }
-      if (img.getAttribute('src') !== src) { if (el.dataset.active === 'true') el.dataset.swap = 'true'; img.setAttribute('src', src); }
+      hideT = setTimeout(() => {
+        row = null; clearTimeout(playT); video.pause();
+        el.dataset.active = 'false'; backdrop.dataset.active = 'false';
+      }, 250);
+    };
+    el.addEventListener('mouseenter', () => clearTimeout(hideT));
+    el.addEventListener('mouseleave', hide);
+
+    this.wPv = (hovered, src, videoSrc) => {
+      if (!hovered || this.noHover) return hide();
+      clearTimeout(hideT);
+      const wasOpen = el.dataset.active === 'true', sameRow = hovered === row;
+      row = hovered;
+      if (img.getAttribute('src') !== src) { if (wasOpen) el.dataset.swap = 'true'; img.setAttribute('src', src); }
+      el.dataset.video = videoSrc ? 'true' : 'false';
+      if (videoSrc) {
+        if (video.getAttribute('src') !== videoSrc) { video.preload = 'auto'; video.setAttribute('src', videoSrc); }
+        // start playing a moment after the preview opens (not again if it was already open on this row)
+        if (!(wasOpen && sameRow) && !this.rm) { clearTimeout(playT); playT = setTimeout(() => video.play().catch(() => {}), 400); }
+      } else { clearTimeout(playT); video.pause(); }
       place();
-      if (el.dataset.active !== 'true') { el.offsetWidth; el.dataset.active = 'true'; }   // first show: jump into place, then pop in
+      if (!wasOpen) { el.offsetWidth; el.dataset.active = 'true'; }   // first show: jump into place, then pop in
+      backdrop.dataset.active = 'true';
     };
   }
 

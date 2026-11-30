@@ -20,10 +20,10 @@ class Portfolio {
   // Wires the portfolio's moving parts. The project rows and cards are written in index.html
   // and are plain links (target="_blank" opens the case study in a new tab).
   setupPortfolio() {
-    // garden panel rows: hovering shows a small preview of the cover (data-preview) beside the panel
+    // garden panel rows: hovering shows a big preview of the cover (data-preview, plus data-preview-video if set) beside the panel
     document.querySelectorAll('.garden-panel__card').forEach(row => {
-      row.addEventListener('mouseenter', () => this.wPv(row, row.dataset.preview));
-      row.addEventListener('focus', () => this.wPv(row, row.dataset.preview));
+      row.addEventListener('mouseenter', () => this.wPv(row, row.dataset.preview, row.dataset.previewVideo));
+      row.addEventListener('focus', () => this.wPv(row, row.dataset.preview, row.dataset.previewVideo));
       row.addEventListener('mouseleave', () => this.wPv(null));
       row.addEventListener('blur', () => this.wPv(null));
     });
