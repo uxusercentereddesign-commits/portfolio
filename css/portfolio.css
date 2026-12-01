@@ -25,7 +25,6 @@
   --primitive-clay-400: #C9774F;
   --primitive-sun-300: #F2C76B;
   --primitive-olive-600: #5E6B3A;
-  --primitive-tan-500: #A08660;
   --primitive-tan-300: #CDBB9C;
 
   /* Semantic — what each colour is for */
@@ -60,7 +59,6 @@
   --color-bloom-forgetmenot-edge: #5B7DB3;
   --color-accent-strong: var(--primitive-bark-700);
   --color-leaf: var(--primitive-olive-600);
-  --color-border-dashed: var(--primitive-tan-500);
   --color-rule: var(--primitive-tan-300);
   --color-row-hover: rgba(156, 82, 48, .06);   /* rust at 6%: hovered list rows */
   --color-label-backdrop: rgba(239, 230, 212, .9);   /* cream-200 at 90%: keeps nav labels readable over pictures */
@@ -887,7 +885,6 @@ h1, h2, h3 { text-wrap: balance; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 1.5px dashed var(--color-border-dashed);
   border-radius: 22px;
   background: var(--color-placeholder);
   transform-origin: 50% 50%;
