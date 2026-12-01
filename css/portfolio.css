@@ -1180,9 +1180,10 @@ html[data-layout="mobile"] .hscroll__item { scroll-snap-align: start; }
 /* a little further from the edge when the page has wide margins; hidden on narrow screens */
 @media (min-width: 1460px) { .side-nav { right: 28px; } }
 @media (max-width: 760px) { .side-nav { display: none; } }
-/* phones open straight on the portfolio: no garden, and no "back to the garden" link */
+/* phones open straight on the portfolio: no garden, and no top nav (no "back to the garden" link; LinkedIn,
+   Resume and Email are still in the hero's Resume button and the sign-off) */
 html[data-layout="mobile"] .garden,
-html[data-layout="mobile"] .portfolio-nav__back { display: none !important; }
+html[data-layout="mobile"] .portfolio-nav { display: none !important; }
 /* phones: project cards drop the "WEB" label and the "View case study" link (the whole card is the link) */
 @media (max-width: 760px) {
   .project-card__meta,
