@@ -60,6 +60,7 @@
   --color-accent-strong: var(--primitive-bark-700);
   --color-leaf: var(--primitive-olive-600);
   --color-rule: var(--primitive-tan-300);
+  --color-frame-border: rgba(46, 36, 24, .12);   /* brown-900 at 12%: a light warm grey outline round the hero photos */
   --color-row-hover: rgba(156, 82, 48, .06);   /* rust at 6%: hovered list rows */
   --color-label-backdrop: rgba(239, 230, 212, .9);   /* cream-200 at 90%: keeps nav labels readable over pictures */
   --color-overlay: rgba(46, 36, 24, .45);   /* brown-900 at 45%: dims the garden behind the hover preview */
@@ -885,6 +886,7 @@ h1, h2, h3 { text-wrap: balance; }
   position: absolute;
   inset: 0;
   overflow: hidden;
+  border: 1px solid var(--color-frame-border);
   border-radius: 22px;
   background: var(--color-placeholder);
   transform-origin: 50% 50%;
@@ -1429,7 +1431,7 @@ html[data-arriving="true"] .page-fade__text { opacity: 1; transition: none; }
   .section-title--challenges,
   .section-title--after-hours,
   .section-title--thanks { font-size: 30px; }
-  .hero { padding-bottom: 40px; }
+  .hero { padding-top: 40px; padding-bottom: 40px; }   /* phones have no top nav, so the photo starts 40px from the top, like every section */
   .work,
   .challenges,
   .after-hours { padding-top: 40px; padding-bottom: 40px; }
