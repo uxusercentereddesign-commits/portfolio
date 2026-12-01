@@ -1039,9 +1039,26 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--color-text);
   font-family: var(--font-sans);
   text-decoration: none;
-  transition: background .25s, padding .25s;
+  position: relative;
+  isolation: isolate;   /* keeps the hover tint (::before, z-index -1) behind the text but inside the row */
+  transition: padding .2s;
 }
-@media (hover: hover) { .challenge-row:hover { padding-left: 18px; background: var(--color-row-hover); color: var(--color-text); } }
+/* hover: same as the garden panel's project rows (.garden-panel__card), without the flower:
+   a small nudge right and a tint that fades out at the left and right ends instead of a hard box */
+.challenge-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, transparent, var(--color-row-hover) 18%, var(--color-row-hover) 82%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+@media (hover: hover) {
+  .challenge-row:hover { padding-left: 16px; }
+  .challenge-row:hover::before { opacity: 1; }
+}
 .challenge-row__main,
 .challenge-row__label { display: contents; }
 .challenge-row__title { grid-column: 1; grid-row: 1; font-size: 14px; line-height: 1.35; }
