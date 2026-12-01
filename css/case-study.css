@@ -162,22 +162,16 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   color: #4A3C2C;   /* portfolio --color-text-body */
   z-index: 10;
 }
-/* links: same hover as the portfolio panel's links (css/portfolio.css .garden-panel__link):
-   darker brown + an underline that fades in */
+/* links: same hover as the portfolio's text links (css/portfolio.css .text-link):
+   darker brown + a leafy vine that grows under the text (css/vine.css, added by js/vine.js) */
 .topbar a,
-.site-footer__link {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 0.15s, text-decoration-color 0.15s;
-}
+.site-footer__link { position: relative; text-decoration: none; transition: color 0.15s; }
 @media (hover: hover) {
   .topbar a:hover,
-  .site-footer__link:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
+  .site-footer__link:hover { color: var(--accent-strong); }
 }
 .topbar a:focus-visible,
-.site-footer__link:focus-visible { color: var(--accent-strong); text-decoration-color: currentColor; }
+.site-footer__link:focus-visible { color: var(--accent-strong); }
 .topbar__links { display: flex; gap: 22px; }
 .topbar__back { display: flex; align-items: center; gap: 8px; }   /* like the portfolio's .portfolio-nav__back */
 

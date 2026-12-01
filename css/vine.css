@@ -1,0 +1,61 @@
+/* Vine: a leafy branch that grows under a text link on hover (js/vine.js draws one per link, to its text width).
+   Shared by the home page and the case studies. Hovering any link grows the vine inside it; on a project card
+   the whole card is the link, so hovering anywhere on the card grows the one under "View case study".
+   Growing: the bark extends left to right, the tendrils draw along it, and each leaf sprouts as the branch
+   reaches it (js/vine.js gives each leaf its --vine-delay). Leaving pulls everything back quickly. */
+.vine {
+  --vine-bark: #5E3A22;          /* same brown as the link hover text */
+  --vine-bark-light: #B8763C;
+  --vine-bark-mid: #7A4A26;
+  --vine-tendril: #8DAA3E;
+  --vine-leaf: #3F6B2A;
+  --vine-leaf-mid: #5C8A34;
+  --vine-leaf-light: #86A845;
+  --vine-vein: rgba(255, 255, 255, .22);
+  --vine-grow-time: .45s;        /* keep in step with GROW_MS in js/vine.js */
+  --vine-retract: .2s ease-in;
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+}
+.vine__art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.vine__bark-group {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--vine-retract);
+}
+.vine__bark { fill: var(--vine-bark); }
+.vine__bark--light { fill: var(--vine-bark-light); }
+.vine__bark--dark { fill: var(--vine-bark-mid); }
+
+.vine__tendril {
+  fill: none;
+  stroke: var(--vine-tendril);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;            /* paths use pathLength="1", so 1 = the whole tendril */
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--vine-retract);
+}
+.vine__tendril--fine { stroke-width: .6; }
+
+.vine__sprout {
+  transform: scale(0);            /* scales out from the leaf's base, where it joins the branch */
+  transition: transform var(--vine-retract);
+}
+.vine__leaf { fill: var(--vine-leaf); }
+.vine__leaf--mid { fill: var(--vine-leaf-mid); }
+.vine__leaf--light { fill: var(--vine-leaf-light); }
+.vine__vein { fill: none; stroke: var(--vine-vein); stroke-width: .25; }
+
+@media (hover: hover) {
+  a:hover .vine__bark-group { clip-path: inset(0); transition: clip-path var(--vine-grow-time) cubic-bezier(.25, .6, .4, 1); }
+  a:hover .vine__tendril { stroke-dashoffset: 0; transition: stroke-dashoffset calc(var(--vine-grow-time) + .15s) cubic-bezier(.25, .6, .4, 1) .05s; }
+  a:hover .vine__sprout { transform: scale(1); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1) var(--vine-delay); }
+}
+a:focus-visible .vine__bark-group { clip-path: inset(0); }
+a:focus-visible .vine__tendril { stroke-dashoffset: 0; }
+a:focus-visible .vine__sprout { transform: scale(1); }

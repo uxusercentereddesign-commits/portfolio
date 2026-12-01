@@ -91,16 +91,11 @@ body { margin: 0; background: var(--color-bg); color: var(--color-text); -webkit
 :where(a) { color: var(--color-text); }
 @media (hover: hover) { :where(a:hover) { color: var(--color-leaf); } }
 /* Text link: the one hover for plain text links across the site (case study matches it in css/case-study.css):
-   darker brown + an underline that fades in. Each link's resting colour comes from its own component. */
-.text-link {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color .15s, text-decoration-color .15s;
-}
-@media (hover: hover) { .text-link:hover { color: var(--color-accent-strong); text-decoration-color: currentColor; } }
-.text-link:focus-visible { color: var(--color-accent-strong); text-decoration-color: currentColor; }
+   darker brown + a leafy vine that grows under the text from left to right (css/vine.css, added by js/vine.js).
+   Each link's resting colour comes from its own component. */
+.text-link { position: relative; text-decoration: none; transition: color .15s; }
+@media (hover: hover) { .text-link:hover { color: var(--color-accent-strong); } }
+.text-link:focus-visible { color: var(--color-accent-strong); }
 button { font-family: inherit; }
 p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
@@ -1025,8 +1020,10 @@ h1, h2, h3 { text-wrap: balance; }
   font-family: var(--font-sans);
   font-size: 12.5px;
 }
-@media (hover: hover) { .project-card:hover .project-card__cta { color: var(--color-accent-strong); text-decoration-color: currentColor; } }
-.project-card:focus-visible .project-card__cta { color: var(--color-accent-strong); text-decoration-color: currentColor; }
+@media (hover: hover) {
+  .project-card:hover .project-card__cta { color: var(--color-accent-strong); }
+}
+.project-card:focus-visible .project-card__cta { color: var(--color-accent-strong); }
 
 /* Design challenges */
 .challenges { padding: 56px 28px 48px; }
