@@ -1466,7 +1466,10 @@ html[data-arriving="true"] .page-fade__text { opacity: 1; transition: none; }
   .thanks { padding-top: 40px; }
   .section-head { padding-bottom: 0; }
   .project-list { margin-top: 24px; }
-  .section-head--challenges { padding-bottom: 2px; }   /* + the row's own 22px top padding = 24px to the first row's text */
+  /* date under the title on every phone, not beside it when it happens to fit;
+     2px + the row's own 22px top padding = 24px to the first row's text */
+  .section-head--challenges { flex-direction: column; align-items: flex-start; padding-bottom: 2px; }
+  .section-head--challenges .section-head__date { padding-bottom: 0; }   /* the date is now the last line, so it keeps the 24px to the first row */
   .after-hours__head { margin-bottom: 2px; }           /* + the pin's 22px gap = 24px to the pictures */
   /* inside sections: 24px between a heading and its text, 48px between separate blocks */
   .hero__title { margin-bottom: 24px; }                /* name -> bio (photo -> name is the hero's 48px gap) */
