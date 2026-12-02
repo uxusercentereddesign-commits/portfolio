@@ -1016,7 +1016,6 @@ h1, h2, h3 { text-wrap: balance; }
   align-items: flex-start;
   gap: 18px;
 }
-.project-card__meta { color: var(--color-text-muted); font-family: var(--font-sans); font-size: 11px; letter-spacing: .12em; }
 .project-card__title {
   margin: 0;
   font-family: var(--font-serif);
@@ -1214,9 +1213,8 @@ html[data-layout="mobile"] .portfolio-nav { display: none !important; }
 /* the footer row (name + LinkedIn / Resume / Email) repeats the sticky top nav, so it only shows on phones, where there is no top nav */
 html:not([data-layout="mobile"]) .thanks__bottom { display: none; }
 html:not([data-layout="mobile"]) .thanks { padding-bottom: 160px; }   /* 160px after the last line, the same as the end of the case studies */
-/* phones: project cards drop the "WEB" label and the "View case study" link (the whole card is the link) */
+/* phones: project cards drop the "View case study" link (the whole card is the link) */
 @media (max-width: 760px) {
-  .project-card__meta,
   .project-card__cta { display: none; }
 }
 .side-nav__stem { position: absolute; top: 14px; right: 5px; bottom: 14px; width: 1.5px; border-radius: 2px; background: rgba(94, 107, 58, .22); }

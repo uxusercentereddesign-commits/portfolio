@@ -818,7 +818,7 @@ figcaption,
 
   .topbar { padding: 16px var(--gutter); }
   .topbar__name { display: none; }
-  .site-footer { display: flex; }
+  .site-footer { display: flex; justify-content: center; }   /* just the name, centred */
 
   .page { padding-top: 96px; padding-bottom: 80px; }   /* phones keep 80px above the footer */
 
@@ -845,16 +845,19 @@ figcaption,
 
   .flow-row { flex-direction: column; align-items: flex-start; }
 
-  /* long flows stack vertically with down arrows */
-  .flow:not(.flow--even) { flex-direction: column; align-items: flex-start; gap: 22px; }
-  .flow:not(.flow--even) > li:not(:last-child)::after {
-    content: "↓";
-    right: auto;
-    left: 16px;
-    top: auto;
-    bottom: -21px;
-    transform: none;
+  /* long flows stay one row and swipe sideways; they run edge to edge of the screen so the cut-off chip
+     at the right shows there is more to swipe */
+  .flow:not(.flow--even) {
+    flex-wrap: nowrap;
+    align-self: stretch;   /* full width inside the column flow-row, so it scrolls instead of growing */
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
+  .flow:not(.flow--even)::-webkit-scrollbar { display: none; }
+  .flow:not(.flow--even) > li { flex: none; white-space: nowrap; }
   /* short funnel flow stays on one line */
   .flow--even { flex-wrap: nowrap; gap: 8px 22px; }
   .flow--even > li { min-width: 0; padding-inline: 4px; }
