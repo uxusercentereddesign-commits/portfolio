@@ -35,6 +35,9 @@
   <!-- Phones (760px and narrower) skip the garden playground and open straight on the full portfolio;
        marking it here, before anything is drawn, keeps the garden from flashing up first (app.js shows the portfolio) -->
   <script>if (window.matchMedia && matchMedia('(max-width: 760px)').matches) document.documentElement.dataset.layout = 'mobile';</script>
+  <!-- Vercel Web Analytics: visitors and page views (only counts on the live Vercel site) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="page">
