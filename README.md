@@ -1,7 +1,7 @@
 # Shreya Sinha — Portfolio
 
 Plain HTML, CSS and JavaScript — no framework, no build step. Live at
-https://shreyasinha-theta.vercel.app
+https://shreya1996.vercel.app
 
 ## Structure
 
