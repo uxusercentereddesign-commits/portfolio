@@ -147,13 +147,17 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 
 /* ---------- Top bar ---------- */
 /* the links end in line with the project image's right edge (same width as .media--wide, centred) */
+/* fixed: stays at the top while the page scrolls; a see-through page colour with a blur, so the page shows softly behind it */
 .topbar {
-  position: absolute;
-  top: 28px;
+  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  width: min(var(--wide-w), 100% - var(--gutter) * 2);
-  margin-inline: auto;
+  padding: 20px max(var(--gutter), (100% - var(--wide-w)) / 2);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  transition: box-shadow 0.2s ease-out;
+  -webkit-backdrop-filter: blur(12px);   /* Safari */
+  backdrop-filter: blur(12px);
   display: flex;
   justify-content: space-between;   /* back link left, social links right */
   align-items: center;
@@ -162,6 +166,7 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   color: #4A3C2C;   /* portfolio --color-text-body */
   z-index: 10;
 }
+.topbar[data-scrolled="true"] { box-shadow: 0 6px 20px -10px rgba(60, 50, 30, 0.1); }   /* subtle lift, only once the page has scrolled (js/case-study.js) */
 /* links: same hover as the portfolio's text links (css/portfolio.css .text-link):
    darker brown + a leafy vine that grows under the text (css/vine.css, added by js/vine.js) */
 .topbar a,
@@ -189,7 +194,7 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
   color: var(--ink);
 }
 .site-footer__name { letter-spacing: 0.14em; }
-.site-footer__links { display: flex; gap: 22px; }
+.site-footer__links { display: none; }   /* these repeat the fixed top bar (shown on every screen size), so the footer shows just the name */
 .site-footer__link { color: inherit; }
 
 /* ---------- Side nav (matches portfolio: css/portfolio.css .side-nav) ---------- */
@@ -802,7 +807,7 @@ figcaption,
 @media (max-width: 720px) {
   :root { --section-gap: 88px; }
 
-  .topbar { top: 20px; left: var(--gutter); right: var(--gutter); }
+  .topbar { padding: 16px var(--gutter); }
 
   .page { padding-top: 96px; }
 

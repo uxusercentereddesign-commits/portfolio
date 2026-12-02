@@ -1140,25 +1140,6 @@ html[data-layout="mobile"] .hscroll__item { scroll-snap-align: start; }
 .thanks__line { margin: 24px 0 0; font-size: 20px; line-height: 1.4; }
 .thanks__ctrl { color: var(--color-accent-soft); }
 .thanks__happy { color: var(--color-leaf); }
-.thanks__contact { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.thanks__email {
-  padding: 12px 20px;
-  border: 1px solid var(--color-text);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color .2s, color .2s;
-}
-@media (hover: hover) { .thanks__email:hover { background: var(--color-text); color: var(--color-on-dark); } }
-.thanks__note { font-family: var(--font-serif); font-style: italic; }
-.thanks__note--copied { color: var(--color-leaf); font-size: 24px; animation: pop .4s both; }
-.thanks__note--hint { color: var(--color-text-muted); font-size: 22px; }
-/* after a click, JS sets data-copied on the row for a moment: show "copied!" instead of the hint */
-.thanks__contact:not([data-copied]) .thanks__note--copied,
-.thanks__contact[data-copied="true"] .thanks__note--hint { display: none; }
 .thanks__bottom {
   margin-top: 80px;
   padding-top: 22px;
@@ -1415,7 +1396,6 @@ html[data-arriving="true"] .page-fade__text { opacity: 1; transition: none; }
     /* the footer can't scroll any higher, so its pieces finish easing in once they're fully on screen */
     .section-title--thanks,
     .thanks__line,
-    .thanks__contact,
     .thanks__sign,
     .thanks__link {
       animation: edge-in cubic-bezier(.33, .67, .67, 1) both;

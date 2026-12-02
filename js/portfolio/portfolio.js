@@ -1,6 +1,6 @@
 /*
- * Portfolio page: project-row previews, side nav,
- * the After Hours carousel, and copy-email.
+ * Portfolio page: project-row previews, side nav
+ * and the After Hours carousel.
  *
  * First link in the page-logic class chain (see the script order at the bottom of index.html).
  */
@@ -66,7 +66,6 @@ class Portfolio {
     stack.addEventListener('pointercancel', release);
 
     document.querySelector('.portfolio-nav__back').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.enterGarden(true); });
-    document.querySelector('.thanks__email').addEventListener('click', this.copy);
   }
 
   // Side nav: HTML and CSS handle showing it, the smooth jump to each section and the green line.
@@ -177,15 +176,4 @@ class Portfolio {
     // the strip changes size when its pictures load and when the portfolio is opened: re-measure then too
     new ResizeObserver(size).observe(track);
   }
-
-
-  // Copy email: copies whatever the button says (so the email lives only in the HTML),
-  // then marks the row as copied for a moment (CSS swaps "click to copy" for "copied!")
-  copy = () => {
-    const contact = document.querySelector('.thanks__contact');
-    navigator.clipboard?.writeText(document.querySelector('.thanks__email').textContent.trim()).catch(() => {});
-    contact.dataset.copied = 'true';
-    clearTimeout(this.ct);
-    this.ct = setTimeout(() => delete contact.dataset.copied, 1800);
-  };
 }

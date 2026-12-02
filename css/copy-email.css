@@ -1,0 +1,26 @@
+/* Copy email: a small "Copied!" tip just to the bottom right of the cursor after an Email link copies
+   the address (js/copy-email.js sets --copy-tip-x / --copy-tip-y to the click point and data-visible).
+   Shared by the home page and the case studies. */
+.copy-tip {
+  --copy-tip-bg: #2E2418;     /* the site's dark brown (portfolio --color-text) */
+  --copy-tip-text: #EFE6D4;   /* the site's cream (portfolio --color-bg) */
+  position: fixed;
+  left: calc(var(--copy-tip-x, 0px) + 12px);   /* clear of the cursor arrow */
+  top: calc(var(--copy-tip-y, 0px) + 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--copy-tip-bg);
+  color: var(--copy-tip-text);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+}
+.copy-tip[data-visible="true"] { animation: copy-tip-in 0.2s ease-out both; }
+
+@keyframes copy-tip-in {
+  from { opacity: 0; transform: translate(-4px, -4px); }
+  to { opacity: 1; transform: none; }
+}

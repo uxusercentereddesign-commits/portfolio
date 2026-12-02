@@ -7,8 +7,9 @@
   <meta name="description" content="Shreya Sinha, Architect turned Product Designer at Kylas Sales CRM. Portfolio garden.">
 
   <link rel="stylesheet" href="css/fonts.css?v=20261201-12">
-  <link rel="stylesheet" href="css/portfolio.css?v=20261201-12">
+  <link rel="stylesheet" href="css/portfolio.css?v=20261202-17">
   <link rel="stylesheet" href="css/vine.css?v=20261201-12">
+  <link rel="stylesheet" href="css/copy-email.css?v=20261202-10">
   <link rel="stylesheet" href="css/video-controls.css?v=20261201-12">
   <!-- Back from a case study (index.html#garden or #work): cover the page from the very first frame,
        before anything is drawn; app.js (openFromLink) then fades the cover away -->
@@ -106,7 +107,7 @@
             <div class="garden-panel__links" data-g-links="1">
               <a class="garden-panel__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
               <a class="garden-panel__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
-              <a class="garden-panel__link text-link" href="mailto:sinhashreya1803@gmail.com">Email</a>
+              <a class="garden-panel__link text-link" href="mailto:sinhashreya1803@gmail.com" data-copy-email>Email</a>
             </div>
           </div>
 
@@ -282,13 +283,12 @@
 
       <nav class="portfolio-nav">
         <a class="portfolio-nav__back text-link" href="#">
-          <span>↰</span>
           <span>back to your garden</span>
         </a>
         <div class="portfolio-nav__links">
           <a class="portfolio-nav__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
           <a class="portfolio-nav__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
-          <a class="portfolio-nav__link text-link" href="mailto:sinhashreya1803@gmail.com">Email</a>
+          <a class="portfolio-nav__link text-link" href="mailto:sinhashreya1803@gmail.com" data-copy-email>Email</a>
         </div>
       </nav>
 
@@ -399,16 +399,12 @@
       <footer class="thanks" id="thanks" data-screen-label="Thankyou">
         <h2 class="section-title section-title--thanks">Well, that was a journey.</h2>
         <p class="thanks__line">Built with curiosity, countless <span class="thanks__ctrl">Ctrl + Zs</span> and <span class="thanks__happy">happy accidents.</span></p>
-        <div class="thanks__contact">
-          <button class="thanks__email">sinhashreya1803@gmail.com</button>
-          <span class="thanks__note thanks__note--copied">copied! say hi ✓</span>
-          <span class="thanks__note thanks__note--hint">← click to copy</span>
-        </div>
         <div class="thanks__bottom">
           <span class="thanks__sign">SHREYA SINHA</span>
           <div class="thanks__links">
             <a class="thanks__link text-link" href="https://www.linkedin.com/in/shreya-sinha-800814156/" target="_blank">LinkedIn</a>
             <a class="thanks__link text-link" href="https://drive.google.com/file/d/1gBMyA2F8exDv7If3iEyOvsQNI84Tqm3j/view?usp=drive_link" target="_blank">Resume</a>
+            <a class="thanks__link text-link" href="mailto:sinhashreya1803@gmail.com" data-copy-email>Email</a>
           </div>
         </div>
       </footer>
@@ -474,7 +470,7 @@
 <!-- Page logic, in order: feature parts (each extends the one before) → main.
      app.js starts the page at the bottom. -->
 <script src="js/video-controls.js?v=20261201-12"></script>
-<script src="js/portfolio/portfolio.js?v=20261201-12"></script>
+<script src="js/portfolio/portfolio.js?v=20261202-17"></script>
 <script src="js/portfolio/click-flowers.js?v=20261201-12"></script>
 <script src="js/portfolio/garden-scene.js?v=20261201-12"></script>
 <script src="js/portfolio/garden-home.js?v=20261201-12"></script>
@@ -482,5 +478,6 @@
 <script src="js/portfolio/garden-life.js?v=20261201-12"></script>
 <script src="js/portfolio/app.js?v=20261201-12"></script>
 <script src="js/vine.js?v=20261201-12"></script>
+<script src="js/copy-email.js?v=20261202-10"></script>
 </body>
 </html>

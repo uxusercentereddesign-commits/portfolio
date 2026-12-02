@@ -5,6 +5,16 @@
   const back = document.querySelector(".topbar__back");
   if (back && new URLSearchParams(location.search).get("from") === "garden") back.href = "index.html#garden";
 
+  /* ---------- Top bar: shadow only once the page has scrolled ---------- */
+  const topbar = document.querySelector(".topbar");
+  if (topbar) {
+    const markScrolled = () => {
+      if (window.scrollY > 0) topbar.dataset.scrolled = "true"; else delete topbar.dataset.scrolled;
+    };
+    window.addEventListener("scroll", markScrolled, { passive: true });
+    markScrolled();
+  }
+
   /* ---------- Hero video: carry on from the home page preview ----------
      The garden's Marketing Dashboard row adds ?t=<seconds> when the preview video was part-way through;
      the hero starts from there, and t is then dropped from the address so a reload starts from 0:00 */
