@@ -80,7 +80,7 @@ strong.dark { color: #121212; font-weight: 400; }
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
-  padding: 105px 0 80px;   /* top: 60px under the top bar; bottom + the footer's 22px = the portfolio's space above its sign-off */
+  padding: 105px 0 160px;   /* top: 60px under the top bar; bottom: 160px after the last section, the same as the end of the portfolio on desktop */
 }
 
 /* breathing room above a section when jumped to from the side nav */
@@ -179,13 +179,22 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .site-footer__link:focus-visible { color: var(--accent-strong); }
 .topbar__links { display: flex; gap: 22px; }
 .topbar__back { display: flex; align-items: center; gap: 8px; }   /* like the portfolio's .portfolio-nav__back */
+/* the name sits in the centre of the bar on desktop (it moves to the footer on phones, see the 720px block) */
+.topbar__name {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  letter-spacing: 0.14em;   /* same as the footer name */
+  color: var(--ink);
+}
 
 /* ---------- Footer (matches the portfolio's sign-off: css/portfolio.css .thanks__bottom) ---------- */
+/* desktop: the name and links are in the top bar, so there is no footer; phones show it (720px block) */
 .site-footer {
+  display: none;
   width: min(var(--wide-w), 100% - var(--gutter) * 2);   /* in line with the project image, like the top bar */
   margin-inline: auto;
   padding: 22px 0 40px;
-  display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
@@ -808,8 +817,10 @@ figcaption,
   :root { --section-gap: 88px; }
 
   .topbar { padding: 16px var(--gutter); }
+  .topbar__name { display: none; }
+  .site-footer { display: flex; }
 
-  .page { padding-top: 96px; }
+  .page { padding-top: 96px; padding-bottom: 80px; }   /* phones keep 80px above the footer */
 
   .hero__title { font-size: 36px; line-height: 42px; }
   .hero { gap: 32px; }

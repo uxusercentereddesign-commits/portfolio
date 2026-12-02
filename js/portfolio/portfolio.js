@@ -66,6 +66,17 @@ class Portfolio {
     stack.addEventListener('pointercancel', release);
 
     document.querySelector('.portfolio-nav__back').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.enterGarden(true); });
+
+    // top nav: blur background + shadow only once the page has scrolled (CSS: .portfolio-nav[data-scrolled])
+    const topNav = document.querySelector('.portfolio-nav');
+    const markScrolled = () => { if (window.scrollY > 0) topNav.dataset.scrolled = 'true'; else delete topNav.dataset.scrolled; };
+    window.addEventListener('scroll', markScrolled, { passive: true });
+    markScrolled();
+
+    // the name appears in the centre of the nav once the hero has scrolled up under the nav
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) delete topNav.dataset.showName; else topNav.dataset.showName = 'true';
+    }, { rootMargin: '-57px 0px 0px 0px' }).observe(document.querySelector('.hero'));   // 57px: the nav's height
   }
 
   // Side nav: HTML and CSS handle showing it, the smooth jump to each section and the green line.

@@ -838,19 +838,26 @@ h1, h2, h3 { text-wrap: balance; }
    -------------------------------------------------------------------------- */
 .portfolio { background: linear-gradient(180deg, #EED9C2 0, var(--color-bg) 900px); }
 
-/* Side-nav links stop 20px above the section they jump to */
-.hero, .work, .challenges, .after-hours, .thanks { scroll-margin-top: 20px; }
+/* Side-nav links stop 20px below the sticky top nav (57px tall: 17px links + 20px above and below) */
+.hero, .work, .challenges, .after-hours, .thanks { scroll-margin-top: calc(57px + 20px); }
 /* Every portfolio section is centred and no wider than the layout width */
-.portfolio-nav,
 .hero,
 .work,
 .challenges,
 .after-hours,
 .thanks { max-width: var(--layout-max-width); margin: 0 auto; }
 
-/* Top nav */
+/* Top nav: sticks to the top while the page scrolls (same as the case-study top bar).
+   It spans the full width so its background covers the page edge to edge; the side padding keeps the links
+   in line with the sections (1080px of content plus 28px padding each side). Clear at the top of the page so it
+   sits on the hero's warm gradient; once scrolled (js/portfolio/portfolio.js sets data-scrolled) it gets a
+   see-through blur and a soft shadow. */
 .portfolio-nav {
-  padding: 28px 28px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 20px max(28px, (100% - var(--layout-max-width)) / 2);
+  transition: background-color .2s ease-out, box-shadow .2s ease-out;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -865,10 +872,31 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .portfolio-nav__links { display: flex; gap: 22px; font-size: 14px; }
 .portfolio-nav__link { color: var(--color-text-body); }
+.portfolio-nav[data-scrolled="true"] {
+  background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(12px);   /* Safari */
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px -10px rgba(46, 36, 24, .1);
+}
+/* the name fades into the centre of the nav once the hero (with its big name) has scrolled out of view
+   (js/portfolio/portfolio.js sets data-show-name) */
+.portfolio-nav__name {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: .14em;   /* same as the footer name */
+  color: var(--color-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease-out, transform .25s ease-out;
+}
+.portfolio-nav[data-show-name="true"] .portfolio-nav__name { opacity: 1; transform: translate(-50%, 0); }
 
 /* Hero */
 .hero {
-  padding: 88px 28px 88px;
+  padding: 76px 28px 88px;   /* 76px: the top nav is 12px taller than it used to be (20px above and below), so the photo stays where it was */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1107,7 +1135,9 @@ h1, h2, h3 { text-wrap: balance; }
   display: block;
   width: auto;
   height: 100%;
-  border-radius: 6px;
+  box-sizing: border-box;   /* the outline sits inside the picture height */
+  border: 1px solid var(--color-frame-border);   /* same outline as the hero photos (.hero__frame) */
+  border-radius: 12px;
   box-shadow: 0 14px 30px -18px rgba(46, 36, 24, .45);
 }
 .hscroll__item--letter { aspect-ratio: 7 / 10; object-fit: cover; object-position: center; }
@@ -1181,6 +1211,9 @@ html[data-layout="mobile"] .hscroll__item { scroll-snap-align: start; }
    Resume and Email are still in the hero's Resume button and the sign-off) */
 html[data-layout="mobile"] .garden,
 html[data-layout="mobile"] .portfolio-nav { display: none !important; }
+/* the footer row (name + LinkedIn / Resume / Email) repeats the sticky top nav, so it only shows on phones, where there is no top nav */
+html:not([data-layout="mobile"]) .thanks__bottom { display: none; }
+html:not([data-layout="mobile"]) .thanks { padding-bottom: 160px; }   /* 160px after the last line, the same as the end of the case studies */
 /* phones: project cards drop the "WEB" label and the "View case study" link (the whole card is the link) */
 @media (max-width: 760px) {
   .project-card__meta,
