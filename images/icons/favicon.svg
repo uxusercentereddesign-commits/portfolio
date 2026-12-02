@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-23.5 -23.5 47 47">
+<!-- the forget-me-not from the portfolio project cards in index.html, fully open -->
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/></filter><radialGradient id="p" cx="0" cy="0" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9DAF0"/><stop offset="1" stop-color="#7E9FD0"/></radialGradient></defs>
+<g filter="url(#w)">
+<g transform="rotate(0)"><path d="M0 0 C-7 -2 -14 -10 -12 -17 C-10.5 -22 -4 -23 0 -20.8 C4 -23 10.5 -22 12 -17 C14 -10 7 -2 0 0 Z" fill="url(#p)" stroke="#5B7DB3" stroke-width=".5" opacity=".92"/><path d="M0 -5 Q0.6 -11 0 -15" fill="none" stroke="#5B7DB3" stroke-width=".5" stroke-linecap="round" opacity=".5"/></g>
+<g transform="rotate(72)"><path d="M0 0 C-7 -2 -14 -10 -12 -17 C-10.5 -22 -4 -23 0 -20.8 C4 -23 10.5 -22 12 -17 C14 -10 7 -2 0 0 Z" fill="url(#p)" stroke="#5B7DB3" stroke-width=".5" opacity=".92"/><path d="M0 -5 Q0.6 -11 0 -15" fill="none" stroke="#5B7DB3" stroke-width=".5" stroke-linecap="round" opacity=".5"/></g>
+<g transform="rotate(144)"><path d="M0 0 C-7 -2 -14 -10 -12 -17 C-10.5 -22 -4 -23 0 -20.8 C4 -23 10.5 -22 12 -17 C14 -10 7 -2 0 0 Z" fill="url(#p)" stroke="#5B7DB3" stroke-width=".5" opacity=".92"/><path d="M0 -5 Q0.6 -11 0 -15" fill="none" stroke="#5B7DB3" stroke-width=".5" stroke-linecap="round" opacity=".5"/></g>
+<g transform="rotate(216)"><path d="M0 0 C-7 -2 -14 -10 -12 -17 C-10.5 -22 -4 -23 0 -20.8 C4 -23 10.5 -22 12 -17 C14 -10 7 -2 0 0 Z" fill="url(#p)" stroke="#5B7DB3" stroke-width=".5" opacity=".92"/><path d="M0 -5 Q0.6 -11 0 -15" fill="none" stroke="#5B7DB3" stroke-width=".5" stroke-linecap="round" opacity=".5"/></g>
+<g transform="rotate(288)"><path d="M0 0 C-7 -2 -14 -10 -12 -17 C-10.5 -22 -4 -23 0 -20.8 C4 -23 10.5 -22 12 -17 C14 -10 7 -2 0 0 Z" fill="url(#p)" stroke="#5B7DB3" stroke-width=".5" opacity=".92"/><path d="M0 -5 Q0.6 -11 0 -15" fill="none" stroke="#5B7DB3" stroke-width=".5" stroke-linecap="round" opacity=".5"/></g>
+<circle r="4.6" fill="#E9B949"/>
+<circle cx="1.00 0.00" cy="" r=".6" fill="#B5762A"/>
+<circle cx="-1.66 1.52" cy="" r=".6" fill="#B5762A"/>
+<circle cx="0.24 -2.76" cy="" r=".6" fill="#B5762A"/>
+<circle cx="1.93 2.51" cy="" r=".6" fill="#B5762A"/>
+<circle cx="-3.45 -0.61" cy="" r=".6" fill="#B5762A"/>
+<circle cx="3.20 -2.04" cy="" r=".6" fill="#B5762A"/>
+<circle cx="-1.05 3.92" cy="" r=".6" fill="#B5762A"/>
+<circle cx="-1.99 -3.82" cy="" r=".6" fill="#B5762A"/>
+</g></svg>
