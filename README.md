@@ -1,7 +1,7 @@
 # Shreya Sinha — Portfolio
 
 Plain HTML, CSS and JavaScript — no framework, no build step. Live at
-https://uxusercentereddesign-commits.github.io/portfolio/
+https://shreyasinha-theta.vercel.app
 
 ## Structure
 
@@ -49,4 +49,4 @@ Use a local server (not double-click), e.g.:
     npx live-server        or        python3 -m http.server
 
 ## Publish
-Commit and push to `main`; GitHub Pages updates the live site within a minute.
+Commit and push to `main`; Vercel redeploys the live site within a minute.
