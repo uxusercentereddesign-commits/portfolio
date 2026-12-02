@@ -281,11 +281,12 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .meta dt { font-size: 11px; line-height: 20px; }
 .meta dd { font-size: 12px; line-height: 20px; color: var(--ink-strong); }
 
-/* hero frame: illustrated background, video on top with an even 40px gap all round.
+/* hero frame: illustrated background, video on top with an even gap all round.
+   The gap is 80/2400 of the frame width, the same as the homepage project-card covers, so it scales with the card (40px at 1200px wide).
    The frame's height comes from the video + padding, so the video is never cropped. */
 .hero-frame {
   position: relative;
-  padding: 40px;
+  padding: calc(100% * 80 / 2400);   /* % padding is measured against the width, so all four sides match */
   overflow: hidden;   /* clips the background and anything inside to the rounded corners */
   border-radius: 12px;
 }
