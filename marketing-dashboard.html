@@ -27,7 +27,7 @@
 
   <!-- the same self-hosted fonts as the portfolio (Fraunces, DM Sans, IBM Plex Mono) -->
   <link rel="stylesheet" href="css/fonts.css?v=20261201-12" />
-  <link rel="stylesheet" href="css/case-study.css?v=20261205-1" />
+  <link rel="stylesheet" href="css/case-study.css?v=20261205-2" />
   <link rel="stylesheet" href="css/vine.css?v=20261201-12" />
   <link rel="stylesheet" href="css/copy-email.css?v=20261202-10" />
   <link rel="stylesheet" href="css/video-controls.css?v=20261201-12" />
@@ -430,19 +430,22 @@
 
       <!-- Vertical vs horizontal -->
       <div class="stack-16">
-        <div class="text"><h2>Why I chose a horizontal layout over vertical</h2></div>
+        <div class="text stack-12">
+          <h2>Why I chose a horizontal layout over vertical</h2>
+          <p><strong>Problem:</strong> In the vertical view, deeper metrics needed extra clicks and comparing Campaigns, Ad sets and Ads was hard.<br>
+            <strong>Solution:</strong> In the horizontal view, each item feels like one unit, and it helps when comparing a few options.</p>
+        </div>
         <div class="carousel carousel--tall-caption text" data-carousel data-no-zoom aria-roledescription="carousel" aria-label="Vertical vs horizontal layouts">
           <div class="carousel__media">
             <div class="carousel__viewport">
               <div class="carousel__track">
-                <div class="carousel__slide" data-caption="Vertical view: Easy to understand, but deeper metrics needed extra clicks and comparing Campaigns, Ad sets and Ads was hard." role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="carousel__slide" data-caption="Vertical view" role="group" aria-roledescription="slide" aria-label="1 of 3">
                   <img src="images/marketing-dashboard/view-1.webp" width="640" height="322" loading="lazy" alt="Vertical view: a campaign table where ad sets and ads expand underneath each campaign." />
                 </div>
-                <div class="carousel__slide" data-caption="Horizontal view: Matches the horizontal layout users already know from Google Ads and Meta Ads, reducing the learning curve." role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="carousel__slide" data-caption="Horizontal view, iteration 1" role="group" aria-roledescription="slide" aria-label="2 of 3">
                   <img src="images/marketing-dashboard/view-2.webp" width="640" height="322" loading="lazy" alt="Horizontal view: Campaigns, Adsets and Ads shown as three side-by-side columns." />
                 </div>
-                <!-- TODO: replace the caption below with the final one -->
-                <div class="carousel__slide" data-caption="Add a caption for this view." data-final role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="carousel__slide" data-caption="Horizontal view, iteration 2" data-final role="group" aria-roledescription="slide" aria-label="3 of 3">
                   <img src="images/marketing-dashboard/view-3.webp" width="640" height="322" loading="lazy" alt="Final view: Campaign, Adset and Ads tabs over a single campaign table." />
                 </div>
               </div>
@@ -450,7 +453,6 @@
           </div>
           <div class="carousel__footer">
             <div class="carousel__text">
-              <p class="carousel__step"></p>
               <p class="carousel__caption" aria-live="polite"></p>
             </div>
             <div class="carousel__controls">

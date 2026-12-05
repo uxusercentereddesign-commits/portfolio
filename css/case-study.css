@@ -361,7 +361,8 @@ h4 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink-stro
 .media--hero { width: min(1200px, 100% - var(--gutter) * 2); }
 .media img { width: 100%; }
 
-figcaption {
+figcaption,
+.carousel__caption {
   max-width: 526px;
   margin-inline: auto;
   font-size: 11px;
@@ -369,18 +370,8 @@ figcaption {
   text-align: center;
   color: var(--body);
 }
-.media--wide figcaption { max-width: var(--text-w); }
-
-/* carousel captions carry the reasoning behind each iteration, so they read at body size, not label size */
-.carousel__caption {
-  max-width: 640px;
-  margin-inline: auto;
-  font-size: 15px;
-  line-height: 24px;
-  text-align: center;
-  text-wrap: pretty;
-  color: var(--ink);
-}
+.media--wide figcaption,
+.carousel__caption { max-width: var(--text-w); }
 
 /* ---------- Bullets ---------- */
 .bullets { display: flex; flex-direction: column; gap: 12px; }
@@ -602,7 +593,7 @@ figcaption {
 .carousel__media--tabs .carousel__slide { display: flex; align-items: center; min-height: 120px; }
 
 .carousel__footer { display: flex; flex-direction: column; gap: 14px; }
-.carousel__caption { min-height: 24px; }
+.carousel__caption { min-height: 18px; }
 .carousel__text { display: flex; flex-direction: column; gap: 4px; }
 .carousel__step {
   font-size: 11px;
@@ -687,8 +678,8 @@ figcaption {
 .tabs .is-new { background: var(--tab-new-bg); color: var(--tab-new-ink); font-weight: 500; }
 .tabs .is-wide { flex: 0 0 140px; }   /* "Marketing Dashboard" stays on one line, as in the component */
 
-/* carousels whose captions run to two lines keep a fixed two-line caption box so the controls don't jump */
-.carousel--tall-caption .carousel__caption { min-height: 48px; }
+/* carousels whose captions run to two lines keep a fixed 40px caption box so the controls don't jump */
+.carousel--tall-caption .carousel__caption { min-height: 40px; }
 
 /* numbered notes under the Connect account screens */
 .notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 12px; counter-reset: note; }
