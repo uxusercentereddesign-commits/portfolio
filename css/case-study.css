@@ -103,6 +103,7 @@ section[id] { scroll-margin-top: 96px; }
 
 .pt-8  { padding-top: 8px; }
 .pt-12 { padding-top: 12px; }
+.pb-12 { padding-bottom: 12px; }
 .pb-24 { padding-bottom: 24px; }
 .pb-36 { padding-bottom: 36px; }
 .rounded { border-radius: var(--radius); width: 100%; }
