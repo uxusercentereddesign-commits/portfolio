@@ -27,7 +27,7 @@
 
   <!-- the same self-hosted fonts as the portfolio (Fraunces, DM Sans, IBM Plex Mono) -->
   <link rel="stylesheet" href="css/fonts.css?v=20261201-12" />
-  <link rel="stylesheet" href="css/case-study.css?v=20261205-2" />
+  <link rel="stylesheet" href="css/case-study.css?v=20261205-3" />
   <link rel="stylesheet" href="css/vine.css?v=20261201-12" />
   <link rel="stylesheet" href="css/copy-email.css?v=20261202-10" />
   <link rel="stylesheet" href="css/video-controls.css?v=20261201-12" />
@@ -360,7 +360,12 @@
 
       <!-- Navigation carousel -->
       <div class="stack-16">
-        <div class="text"><h2>Why I moved Channels under Campaigns instead of giving them a tab</h2></div>
+        <div class="text stack-12">
+          <h2>Why I moved Channels under Campaigns instead of giving them a tab</h2>
+          <p><strong>Original:</strong> Campaigns, Activities and My Call Dialer tabs.<br>
+            <strong>Option 1:</strong> Create a separate Channels tab for Meta/Google campaigns.<br>
+            <strong>Option 2 (final):</strong> Moved channels under Campaign hierarchy (reduced unnecessary navigation).</p>
+        </div>
         <div class="carousel text" data-carousel data-no-zoom aria-roledescription="carousel" aria-label="Navigation options">
           <div class="carousel__media carousel__media--tabs">
             <div class="carousel__viewport">
@@ -368,10 +373,10 @@
                 <div class="carousel__slide" data-caption="Original" role="group" aria-roledescription="slide" aria-label="1 of 3">
                   <div class="tabs"><span>Campaigns</span><span>Activities</span><span>My Call Dialer</span></div>
                 </div>
-                <div class="carousel__slide" data-caption="Option 1: Create a separate Channels tab for Meta/Google campaigns." role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="carousel__slide" data-caption="Option 1" role="group" aria-roledescription="slide" aria-label="2 of 3">
                   <div class="tabs"><span class="is-new is-wide">Marketing Dashboard</span><span>Campaigns</span><span class="is-new">Channel</span><span class="is-new">Ad set</span><span>Activity</span><span>Call Dialer</span></div>
                 </div>
-                <div class="carousel__slide" data-caption="Option 2: Moved channels under Campaign hierarchy (reduced unnecessary navigation)." data-final role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="carousel__slide" data-caption="Option 2 (final)" data-final role="group" aria-roledescription="slide" aria-label="3 of 3">
                   <div class="tabs"><span class="is-new is-wide">Marketing Dashboard</span><span>Campaigns</span><span class="is-new">Ad set</span><span>Activity</span><span>Call Dialer</span></div>
                 </div>
               </div>
@@ -379,10 +384,7 @@
             <span class="tick" aria-label="Chosen option"></span>
           </div>
           <div class="carousel__footer">
-            <div class="carousel__text">
-              <p class="carousel__step"></p>
-              <p class="carousel__caption" aria-live="polite"></p>
-            </div>
+            <p class="carousel__caption" aria-live="polite"></p>
             <div class="carousel__controls">
               <button class="carousel__btn" data-prev aria-label="Previous">←</button>
               <div class="carousel__dots"></div>
@@ -394,31 +396,34 @@
 
       <!-- Funnel iterations -->
       <div class="stack-16">
-        <div class="text"><h2>How I explored ways to show the funnel metrics</h2></div>
+        <div class="text stack-12">
+          <h2>How I explored ways to show the funnel metrics</h2>
+          <p><strong>Iteration 1:</strong> Structure wasn’t looking like a funnel, more like a bar graph.<br>
+            <strong>Iteration 2:</strong> The triangular space between the conversion and funnel graph was looking so odd.<br>
+            <strong>Iteration 3:</strong> The conversion data between bars made the funnel too tall.<br>
+            <strong>Iteration 4 (final):</strong> Incorporated all metrics inside the bar. The whole funnel takes less vertical space, and users can easily understand what’s happening with the data at each stage.</p>
+        </div>
         <div class="carousel text" data-carousel data-no-zoom aria-roledescription="carousel" aria-label="Funnel iterations">
           <div class="carousel__media">
             <div class="carousel__viewport">
               <div class="carousel__track">
-                <div class="carousel__slide" data-caption="Structure wasn’t looking like a funnel, more like a bar graph." role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <div class="carousel__slide" data-caption="Iteration 1" role="group" aria-roledescription="slide" aria-label="1 of 4">
                   <img src="images/marketing-dashboard/funnel-1.webp" width="640" height="354" loading="lazy" alt="Funnel iteration 1: right-aligned bars of decreasing width with conversion percentages beside them." />
                 </div>
-                <div class="carousel__slide" data-caption="The triangular space between the conversion and funnel graph was looking so odd." role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <div class="carousel__slide" data-caption="Iteration 2" role="group" aria-roledescription="slide" aria-label="2 of 4">
                   <img src="images/marketing-dashboard/funnel-2.webp" width="640" height="354" loading="lazy" alt="Funnel iteration 2: bars with a separate grey conversion column, leaving a triangular gap." />
                 </div>
-                <div class="carousel__slide" data-caption="The conversion data between bars made the funnel too tall." role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <div class="carousel__slide" data-caption="Iteration 3" role="group" aria-roledescription="slide" aria-label="3 of 4">
                   <img src="images/marketing-dashboard/funnel-3.webp" width="640" height="354" loading="lazy" alt="Funnel iteration 3: centred bars with conversion rates placed between each bar." />
                 </div>
-                <div class="carousel__slide" data-caption="The whole funnel takes less vertical space, and users can easily understand what’s happening with the data at each stage." data-final role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <div class="carousel__slide" data-caption="Iteration 4 (final)" data-final role="group" aria-roledescription="slide" aria-label="4 of 4">
                   <img src="images/marketing-dashboard/funnel-4.webp" width="640" height="354" loading="lazy" alt="Final funnel: taller bars with the label, value and drop-off percentage inside each bar." />
                 </div>
               </div>
             </div>
           </div>
           <div class="carousel__footer">
-            <div class="carousel__text">
-              <p class="carousel__step"></p>
-              <p class="carousel__caption" aria-live="polite"></p>
-            </div>
+            <p class="carousel__caption" aria-live="polite"></p>
             <div class="carousel__controls">
               <button class="carousel__btn" data-prev aria-label="Previous">←</button>
               <div class="carousel__dots"></div>
@@ -452,9 +457,7 @@
             </div>
           </div>
           <div class="carousel__footer">
-            <div class="carousel__text">
-              <p class="carousel__caption" aria-live="polite"></p>
-            </div>
+            <p class="carousel__caption" aria-live="polite"></p>
             <div class="carousel__controls">
               <button class="carousel__btn" data-prev aria-label="Previous">←</button>
               <div class="carousel__dots"></div>
@@ -485,8 +488,7 @@
           <h2>Connect your ad accounts</h2>
           <p>Users link their Meta and Google ad accounts to Kylas before creating campaigns.</p>
           <div class="decision pt-12">
-            <p class="label">Key decision</p>
-            <h4>Where should account connections live: during campaign creation, or in a separate place?</h4>
+            <h3>Where should account connections live: during campaign creation, or in a separate place?</h3>
             <p>Campaign Settings has a dedicated place to manage all connected accounts. It also appears in step 2 of campaign creation if an account hasn't been connected yet.</p>
           </div>
         </div>
@@ -546,8 +548,7 @@
         </div>
 
         <div class="text decision">
-          <p class="label">Key decision</p>
-          <h4>In-page navigation or a stepper?</h4>
+          <h3>In-page navigation or a stepper?</h3>
           <p>A stepper. In-page navigation occupied valuable screen space, taking up to 40% of horizontal space, and caused a lot of scrolling.</p>
         </div>
 
@@ -647,7 +648,7 @@
   </footer>
 
   <script src="js/video-controls.js?v=20261201-12" defer></script>
-  <script src="js/case-study.js?v=20261203-1" defer></script>
+  <script src="js/case-study.js?v=20261205-1" defer></script>
   <script src="js/vine.js?v=20261201-12" defer></script>
   <script src="js/copy-email.js?v=20261202-10" defer></script>
 </body>

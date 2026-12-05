@@ -33,7 +33,6 @@
     const track = root.querySelector(".carousel__track");
     const slides = [...root.querySelectorAll(".carousel__slide")];
     const caption = root.querySelector(".carousel__caption");
-    const step = root.querySelector(".carousel__step");   // "Iteration 1 of 4", or "Final ✓" on the chosen slide
     const title = root.querySelector(".carousel__title");
     const dotsWrap = root.querySelector(".carousel__dots");
     const prev = root.querySelector("[data-prev]");
@@ -57,11 +56,6 @@
       slides.forEach((s, n) => s.setAttribute("aria-hidden", n !== index));
       dots.forEach((d, n) => d.setAttribute("aria-current", n === index));
       if (caption) caption.textContent = slides[index].dataset.caption || "";
-      if (step) {
-        const isFinal = slides[index].hasAttribute("data-final");
-        step.textContent = isFinal ? "Final ✓" : `Iteration ${index + 1} of ${slides.length}`;
-        if (isFinal) step.dataset.final = "true"; else delete step.dataset.final;
-      }
       if (title && slides[index].dataset.title) title.textContent = slides[index].dataset.title;
       root.classList.toggle("is-final", slides[index].hasAttribute("data-final"));
       prev.disabled = index === 0;
